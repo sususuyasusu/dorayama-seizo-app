@@ -604,6 +604,15 @@
   /* 日付・ブロックの選択は在庫アプリの丸いチップに */
   body:not(:has(#raw:not(.hide))) .blk,body:not(:has(#raw:not(.hide))) .day{border-radius:999px !important;}
   body:not(:has(#raw:not(.hide))) .fcbtn-ic svg{display:block}
+  /* 残りの部品も在庫アプリ風に（±ボタン・予測ボタン・金額の色） */
+  body:not(:has(#raw:not(.hide))) #make .stp button{width:36px !important;height:36px !important;border-radius:9px !important;border:1px solid var(--st-line) !important;background:var(--st-card) !important;color:var(--st-ink) !important;font-weight:800 !important;box-shadow:var(--st-shadow);}
+  body:not(:has(#raw:not(.hide))) .fcbtn{background:var(--st-card) !important;border:1px solid var(--st-line) !important;color:var(--st-ink) !important;box-shadow:var(--st-shadow) !important;border-left:4px solid var(--st-coral) !important;}
+  body:not(:has(#raw:not(.hide))) .fcbtn *{color:inherit !important;}
+  body:not(:has(#raw:not(.hide))) .fcbtn .fcbtn-ic{color:var(--st-coral) !important;background:var(--st-coralbg) !important;border-radius:9px;}
+  body:not(:has(#raw:not(.hide))) .fcbtn .fcbtn-go{background:var(--st-coral) !important;color:#fff !important;border-radius:999px !important;}
+  body:not(:has(#raw:not(.hide))) .fcbtn small{color:var(--st-sub) !important;}
+  body:not(:has(#raw:not(.hide))) #sales .scard .sa{color:var(--st-ink) !important;font-weight:800;}
+  body:not(:has(#raw:not(.hide))) #sales .scard .sl{font-weight:800;}
 </style>
 </head>
 <body>
