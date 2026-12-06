@@ -533,11 +533,82 @@
     body:not(:has(#raw:not(.hide))) .nav button.on{background:var(--st-card);color:var(--st-ink);}
     body:not(:has(#raw:not(.hide))) .hd{background:var(--st-bg);}
   }
+  /* ===== 在庫管理アプリの部品（書体・線アイコン・下タブ・数字タイル・札・横バー）2026-12-06 ===== */
+  body:not(:has(#raw:not(.hide))) *{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif !important;}
+  body:not(:has(#raw:not(.hide))){-webkit-font-smoothing:antialiased;line-height:1.5;}
+  body:not(:has(#raw:not(.hide))) b,body:not(:has(#raw:not(.hide))) .n{font-variant-numeric:tabular-nums;}
+  /* ヘッダー：白ロゴ＋太字タイトル（在庫リストと同じ） */
+  body:not(:has(#raw:not(.hide))) .hd{min-height:0 !important;padding:14px 16px 8px !important;border-bottom:0 !important;align-items:flex-end;}
+  body:not(:has(#raw:not(.hide))) .hd #logo{height:27px !important;}
+  body:not(:has(#raw:not(.hide))) .hd b{font-size:20px !important;font-weight:800 !important;letter-spacing:.02em !important;}
+  body:not(:has(#raw:not(.hide))) #refreshbtn{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;}
+  body:not(:has(#raw:not(.hide))) #refreshbtn svg{display:block}
+  body:not(:has(#raw:not(.hide))) .hd select{height:34px !important;padding:0 30px 0 13px !important;font-size:13px !important;}
+  /* 見出し：小さい薄緑の文字＋右へ伸びる細線 */
+  body:not(:has(#raw:not(.hide))) .sec{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px !important;font-weight:800;color:var(--st-onbg) !important;letter-spacing:.04em;border:0 !important;margin:14px 14px 6px !important;padding:0 !important;}
+  body:not(:has(#raw:not(.hide))) .sec::after{content:"";flex:1;min-width:30px;height:1px;background:rgba(255,255,255,.2);}
+  body:not(:has(#raw:not(.hide))) .sec span{color:var(--st-cream) !important;}
+  /* 下部固定タブ：クリーム地・線アイコン・選択中はコーラル（広い画面でも同じ） */
+  body:not(:has(#raw:not(.hide))) .wrap{padding-left:0 !important;max-width:1160px !important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0)) !important;}
+  body:not(:has(#raw:not(.hide))) .nav{position:fixed !important;top:auto !important;bottom:0 !important;left:0 !important;right:0 !important;width:auto !important;max-width:none !important;margin:0 !important;padding:0 0 env(safe-area-inset-bottom,0) !important;display:flex !important;flex-direction:row !important;gap:0 !important;background:var(--st-card) !important;border:0 !important;border-top:1px solid var(--st-line) !important;box-shadow:0 -2px 12px rgba(60,40,20,.06) !important;z-index:45;}
+  body:not(:has(#raw:not(.hide))) .nav:before{display:none !important;}
+  body:not(:has(#raw:not(.hide))) .nav button{flex:1 !important;width:auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;gap:3px !important;padding:8px 2px 7px !important;border-radius:0 !important;background:none !important;font-size:10.5px !important;font-weight:800 !important;color:var(--st-sub) !important;text-align:center !important;}
+  body:not(:has(#raw:not(.hide))) .nav button .ic{display:flex;align-items:center;justify-content:center;line-height:1;font-size:0 !important;}
+  body:not(:has(#raw:not(.hide))) .nav button .ic svg{width:25px !important;height:25px !important;display:block;}
+  body:not(:has(#raw:not(.hide))) .nav button.on{color:var(--st-coral) !important;background:none !important;}
+  @media (min-width:900px){body:not(:has(#raw:not(.hide))) .nav button{flex:0 1 150px !important;}body:not(:has(#raw:not(.hide))) .nav{justify-content:center;}}
+  /* 数字タイル（在庫アプリのヒーロー） */
+  .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 14px 10px;}
+  .hero:empty{display:none}
+  .kpi{background:var(--st-card,#f4f3ec);border:1px solid var(--st-line,#e3ddd1);border-radius:11px;padding:8px 7px;box-shadow:var(--st-shadow);text-align:center;}
+  .kpi .n{font-size:21px;font-weight:800;line-height:1;letter-spacing:-.02em;}
+  .kpi .n small{font-size:12px;margin-left:1px;font-weight:800;}
+  .kpi .lb{font-size:10.5px;font-weight:700;margin-top:3px;color:var(--st-sub,#8a8178);white-space:nowrap;}
+  .kpi .bar{height:3px;border-radius:3px;margin-top:5px;}
+  .kpi.c-red .n{color:#d23b32}.kpi.c-red .bar{background:#d23b32}
+  .kpi.c-blue .n{color:#2f7ed8}.kpi.c-blue .bar{background:#2f7ed8}
+  .kpi.c-amber .n{color:#dd8a00}.kpi.c-amber .bar{background:#dd8a00}
+  .kpi.c-green .n{color:#5a9a1e}.kpi.c-green .bar{background:#5a9a1e}
+  /* 札・小タグ・横バー */
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .badge.red{background:#fcebe3;color:#d23b32}.badge.amber{background:#fdf0d8;color:#dd8a00}.badge.blue{background:#e6effb;color:#2f7ed8}.badge.green{background:#eef6e2;color:#5a9a1e}
+  #anko .tag{background:#f1ede6;color:#8a8178;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px}
+  #anko .track{position:relative;height:16px;background:#ece6dc;border:1px solid #d7cfc2;border-radius:6px;overflow:hidden}
+  #anko .fill{position:absolute;top:0;left:0;height:100%;border-radius:6px 0 0 6px}
+  #anko .fill.red{background:#d8552c}#anko .fill.green{background:#5a9a1e}#anko .fill.amber{background:#dd8a00}
+  #anko .aline{position:absolute;top:-2px;bottom:-2px;width:2px;background:#2a2420;margin-left:-1px}
+  /* あんこカード：左の色線・名前＋札・バー */
+  body:not(:has(#raw:not(.hide))) #anko .ankocard{border-radius:13px !important;overflow:hidden;}
+  #anko .ankocard.lead-red{border-left:4px solid #d23b32 !important}
+  #anko .ankocard.lead-amber{border-left:4px solid #dd8a00 !important}
+  #anko .ankocard.lead-green{border-left:4px solid #5a9a1e !important}
+  body:not(:has(#raw:not(.hide))) #anko .ankocard .ah{background:transparent !important;padding:11px 13px 4px !important;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  #anko .ahl{min-width:0}
+  #anko .aname{font-size:15px;font-weight:800;letter-spacing:.01em;color:#2a2420;text-decoration:none}
+  #anko .chev{color:#8a8178;font-weight:700;margin-left:5px}
+  #anko .meta{margin-top:3px;display:flex;gap:6px}
+  #anko .abar{padding:6px 13px 10px}
+  #anko .abarl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#8a8178;margin-bottom:4px}
+  #anko .arow{padding:8px 13px !important;font-size:13px}
+  #anko .arow .lb{width:92px !important;font-weight:700}
+  #anko .arow b{font-size:15px !important;font-weight:800 !important}
+  #anko .arow b.neg{color:#d23b32 !important}
+  body:not(:has(#raw:not(.hide))) #anko .aorder{display:flex;align-items:center;justify-content:space-between;background:transparent !important;border-top:1px solid #e3ddd1 !important;padding:10px 13px !important;color:#2a2420 !important;font-size:13.5px;font-weight:800}
+  #anko .apill{background:#d8552c;color:#fff;border-radius:999px;padding:6px 16px;font-size:17px;font-weight:800;letter-spacing:.01em;box-shadow:var(--st-shadow)}
+  #anko .junin input{border-radius:999px !important;height:32px !important;width:80px !important}
+  #anko .jsub{width:100%;font-size:11px}
+  #anko .aalert{margin:0 13px 8px !important;font-size:12.5px;border-radius:10px !important;box-shadow:none !important}
+  #ankoalert.aalert{margin:6px 14px 6px !important;border-radius:11px !important;font-weight:800}
+  @media (max-width:600px){.hero{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:900px){.hero{margin-left:6px;margin-right:6px}}
+  /* 日付・ブロックの選択は在庫アプリの丸いチップに */
+  body:not(:has(#raw:not(.hide))) .blk,body:not(:has(#raw:not(.hide))) .day{border-radius:999px !important;}
+  body:not(:has(#raw:not(.hide))) .fcbtn-ic svg{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><img id="logo" src="/static/logo.png" alt="どら山"><b id="title">製造計画</b><button id="refreshbtn" onclick="manualRefresh()" title="最新に更新">🔄</button><select id="wk"></select></div>
+  <div class="hd"><img id="logo" src="/static/logo.png" alt="どら山"><b id="title">製造計画</b><button id="refreshbtn" onclick="manualRefresh()" title="最新に更新"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v4.5h-4.5"/></svg></button><select id="wk"></select></div>
 
   <div id="make">
     <div class="blks" id="blks"></div>
@@ -545,7 +616,7 @@
     <div class="legend"><b style="color:var(--ink)">予算</b>＝事前の計画 ／ 名前の横の<b style="color:var(--ink)">実績</b>＝製造表の実績（昨日以前は実売／エアレジ・Airメイトを自動反映） ／ 下の大きい数字<b style="color:var(--ink)">実績（作る数・作った数）</b>＝その日に作る数。本日以降は「作る数」、昨日以前は「作った数」。既定は実績、手入力で調整できます</div>
     <div class="wxline" id="wxline"></div>
     <a class="fcbtn" href="/forecast" aria-label="上野エキュートの製造数予測を開く">
-      <span class="fcbtn-ic" aria-hidden="true">📊</span>
+      <span class="fcbtn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span>
       <span class="fcbtn-tx"><b>上野エキュートの製造数予測</b><small>販売見込みと、16時の納品数が見られます</small></span>
       <span class="fcbtn-go" aria-hidden="true">開く<i>›</i></span>
     </a>
@@ -562,28 +633,28 @@
     <div id="eggdaylist"></div>
     <div class="sec">今週の発注作業</div>
     <div id="eggbatches"></div>
-    <details class="rules"><summary>📖 この表の見方（こうなったら→こうする）</summary><div id="eggguide"></div></details>
-    <details class="rules"><summary>📋 卵発注ルール</summary><div id="eggruleslist"></div></details>
+    <details class="rules"><summary>この表の見方（こうなったら→こうする）</summary><div id="eggguide"></div></details>
+    <details class="rules"><summary>卵発注ルール</summary><div id="eggruleslist"></div></details>
   </div>
 
   <div id="sales" class="hide">
     <div class="sec">この週の製造実績（予算 → 実績）</div>
-    <div class="legend">🏪 <b>店舗＝売上</b>（エアレジの実売）／🎪 <b>催事＝製造数ベース</b>（作った分。実際に売れた額ではありません）／👷 <b>人件費＝店舗スタッフ分</b></div>
+    <div class="legend"> <b>店舗＝売上</b>（エアレジの実売）／ <b>催事＝製造数ベース</b>（作った分。実際に売れた額ではありません）／<b>人件費＝店舗スタッフ分</b></div>
     <div id="salessum"></div>
     <div class="sec">日別（店舗・催事）</div>
     <div id="salesdays"></div>
   </div>
 
   <div id="anko" class="hide">
-    <div class="sec">🫘 あん発注（実績ベース・月曜朝発注／当週7日分）<span id="ankonext"></span></div><div id="ankoalert"></div><div id="ankolist"></div>
+    <div class="sec">あん発注（実績ベース・月曜朝発注／当週7日分）<span id="ankonext"></span></div><div id="ankoalert"></div><div class="hero" id="ankohero"></div><div id="ankolist"></div>
   </div>
 
   <div id="mat" class="hide">
-    <div class="sec">🛒 発注リスト<span id="ordneed"></span></div><div id="orderlist"></div>
-    <div class="sec">🌾 1週間に必要な代表的な原材料一覧<span id="matneed"></span></div>
+    <div class="sec">発注リスト<span id="ordneed"></span></div><div id="orderlist"></div>
+    <div class="sec">1週間に必要な代表的な原材料一覧<span id="matneed"></span></div>
     <div class="matnote">今週の製造実績をもとに必要量を割り出しています（下の在庫チェックとは性質が違います）</div>
     <div id="matlist" class="matwrap"></div>
-    <div class="sec">📦 その他の在庫（包材・消耗品など）<span id="invneed"></span></div><div id="invlist"></div>
+    <div class="sec">その他の在庫（包材・消耗品など）<span id="invneed"></span></div><div id="invlist"></div>
   </div>
 
   <div id="raw" class="hide">
@@ -593,12 +664,12 @@
 </div>
 
 <div class="nav">
-  <button id="nav-make" class="on" onclick="show('make')"><span class="ic"><svg viewBox="0 0 24 24" style="width:20px;height:20px;display:block" aria-label="どらやき" xmlns="http://www.w3.org/2000/svg"><path d="M3.4 12 Q12 3.2 20.6 12 Q12 20.8 3.4 12 Z" fill="#D89A4A" stroke="#B9792F" stroke-width="0.8"/><path d="M3.8 12 Q12 4 20.2 12 Z" fill="#EAB76C"/><ellipse cx="12" cy="12.1" rx="8" ry="1.35" fill="#6B3A2A"/></svg></span>製造計画</button>
-  <button id="nav-sales" onclick="show('sales')"><span class="ic">💴</span>製造実績</button>
-  <button id="nav-manager" onclick="location.href='/store-manager'"><span class="ic">📈</span>経常利益</button>
-  <button id="nav-egg" onclick="show('egg')"><span class="ic">🥚</span>卵発注</button>
-  <button id="nav-anko" onclick="show('anko')"><span class="ic">🫘</span>あんこ発注</button>
-  <button id="nav-raw" onclick="show('raw')"><span class="ic">📋</span>全データ</button>
+  <button id="nav-make" class="on" onclick="show('make')"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.2c0-3.6 3.8-6.4 8.5-6.4s8.5 2.8 8.5 6.4"/><path d="M3.5 13.2h17"/><path d="M4.4 13.2c.9 2.6 4 4.2 7.6 4.2s6.7-1.6 7.6-4.2"/></svg></span>製造計画</button>
+  <button id="nav-sales" onclick="show('sales')"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>製造実績</button>
+  <button id="nav-manager" onclick="location.href='/store-manager'"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.2-4.3 3.3 3 6.5-6.7"/><path d="M15 7.5h4v4"/></svg></span>経常利益</button>
+  <button id="nav-egg" onclick="show('egg')"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.6 0 6.5 5.2 6.5 9.6a6.5 6.5 0 0 1-13 0C5.5 8.7 8.4 3.5 12 3.5z"/></svg></span>卵発注</button>
+  <button id="nav-anko" onclick="show('anko')"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2.6"/><path d="M5 11h14"/><path d="M8 7V5.2c0-.7.5-1.2 1.2-1.2h5.6c.7 0 1.2.5 1.2 1.2V7"/><path d="M10 15h4"/></svg></span>あんこ発注</button>
+  <button id="nav-raw" onclick="show('raw')"><span class="ic"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg></span>全データ</button>
 </div>
 
 <script>
@@ -670,7 +741,7 @@ function showWarming(){
 function showLoadError(msg,isFile){
   document.getElementById('title').textContent='読み込みエラー';
   const box=document.getElementById('rows');
-  const btn=isFile?'':'<button class="reloadbtn" onclick="location.reload()">🔄 もう一度開く</button>';
+  const btn=isFile?'':'<button class="reloadbtn" onclick="location.reload()">もう一度開く</button>';
   if(box)box.innerHTML='<div class="loaderr">'+esc(msg)+'<br>'+btn+'</div>';
   const n=document.getElementById('eggnote');if(n)n.textContent=msg;
 }
@@ -697,7 +768,7 @@ function setBusyError(msg){
   const b=ensureBusy();
   b.querySelector('.bx').classList.add('err');
   b.querySelector('.sp').style.display='none';
-  b.querySelector('.lb').textContent='⚠️ '+msg;
+  b.querySelector('.lb').textContent=msg;
   b.querySelector('.s').textContent='古い数字のままです（更新されていません）。';
   b.querySelector('.act').style.display='';
   b.classList.add('on');
@@ -825,7 +896,7 @@ function eChip(o){const n=parseFloat(o);let cls='na';if(!isNaN(n))cls=n<0?'bad':
 function eline(label,o,row,col,tab){
   const stock=col>0?('<span class="estock" contenteditable="true" data-tab="'+esc(tab)+'" data-r="'+row+'" data-c="'+col+'">'+esc(o.stock||'')+'</span>'):('<b>'+nz(o.stock)+'</b>');
   let h='<div class="erow"><div class="lbl">'+label+'</div><div class="kv"><span>在庫 '+stock+'</span><span>必要 <b>'+nz(o.need)+'</b></span><span>届く <b>'+nz(o.incoming)+'</b></span></div>'+eChip(o.outlook)+'</div>';
-  h+='<div class="todoln">📢 やること：'+((o.todo&&o.todo.trim())?esc(o.todo):'✅ 変更なし')+'</div>';
+  h+='<div class="todoln">やること：'+((o.todo&&o.todo.trim())?esc(o.todo):'変更なし')+'</div>';
   return h;}
 function renderEgg(E){
   if(!E||!E.days||!E.batches)return;   // 取得失敗で欠けたデータでは再描画せず、今の表示を保つ
@@ -860,7 +931,7 @@ function renderEgg(E){
     const reset=edited?'<a class="eggreset" href="#" rel="noopener">↺戻す</a>':'';
     const ord=getOrdered(batch);
     const ordBlock=ord
-      ? '<span class="ordmark">✅ 発注済 <b>卵黄'+ord.y+'袋・卵白'+ord.w+'袋</b></span><a class="ordundo" href="#" rel="noopener">取消</a>'
+      ? '<span class="ordmark">発注済 <b>卵黄'+ord.y+'袋・卵白'+ord.w+'袋</b></span><a class="ordundo" href="#" rel="noopener">取消</a>'
       : '<button class="ordbtn" type="button">発注済みにする</button>';
     return '<div class="eggorder" data-batch="'+escAttr(batch)+'"'+(kind2?' data-kind2="change"':'')+od+'><label><span class="dot dot-y"></span>卵黄 <input class="eggqty" data-kind="y" type="number" inputmode="numeric" min="0" value="'+yval+'">袋 <span class="recq">推奨 <b>'+rY+'</b>袋</span></label><label><span class="dot dot-w"></span>卵白 <input class="eggqty" data-kind="w" type="number" inputmode="numeric" min="0" value="'+wval+'">袋 <span class="recq">推奨 <b>'+rW+'</b>袋</span></label>'+reset+'<a class="smsbtn" href="#" rel="noopener">変更SMS</a><button class="copybtn" type="button">本文コピー</button>'+ordBlock+'<div class="smsbody"></div></div>';
   }
@@ -870,7 +941,7 @@ function renderEgg(E){
     const delivery=yc.delivery||wc.delivery||hint;
     const el=document.createElement('div');el.className='batch';
     if(!(yc.has||wc.has)){
-      el.innerHTML='<div class="bn"><span class="daytag">'+dayChar+'</span>今週の'+esc(delivery)+'を変更</div><div class="bd">✅ そのまま（変更不要）</div>';
+      el.innerHTML='<div class="bn"><span class="daytag">'+dayChar+'</span>今週の'+esc(delivery)+'を変更</div><div class="bd">そのまま（変更不要）</div>';
       bl.appendChild(el);return;
     }
     // 届く＝実際の発注数（その便が届く曜日の「届く」回転を袋換算）
@@ -997,10 +1068,10 @@ async function autoSmsSend(body,batch){
     const r=await fetch('/api/send_sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body:body,batch:batch})});
     const j=await r.json();
     if(j.disabled)return; // Twilio未設定のうちは従来どおり（手動SMS）
-    if(j.sent)eggSay('✅ アマダ東京へSMSを自動送信しました（'+batch+'）');
+    if(j.sent)eggSay('アマダ東京へSMSを自動送信しました（'+batch+'）');
     else if(j.duplicate)eggSay('同じ内容は送信済みのため再送していません（'+batch+'）');
-    else eggSay('⚠️ SMSの自動送信に失敗しました。「変更SMS」から手動で送ってください',true);
-  }catch(e){eggSay('⚠️ SMSの自動送信に失敗しました。「変更SMS」から手動で送ってください',true);}
+    else eggSay('SMSの自動送信に失敗しました。「変更SMS」から手動で送ってください',true);
+  }catch(e){eggSay('SMSの自動送信に失敗しました。「変更SMS」から手動で送ってください',true);}
 }
 function bindEggSms(root){
   root.querySelectorAll('.eggorder').forEach(box=>{
@@ -1063,39 +1134,53 @@ function renderSales(C){
   const transSum=laborDays.reduce((a,d)=>a+(d.transportAir||0),0);
   const salesForLabor=laborDays.reduce((a,d)=>a+(d.storeActual+d.eventActual),0);
   const wpct=salesForLabor>0?Math.round(laborSum/salesForLabor*1000)/10:null;
-  document.getElementById('salessum').innerHTML=scard('🏪 店舗（売上）',C.store)+scard('🎪 催事（製造数）',C.event)+scard('合計',C.total)+
-    '<div class="scard"><div class="sl">👷 人件費（店舗スタッフ）</div><div class="sv"><span class="sp">うち交通費 '+yen(transSum)+'　人件費率 '+(wpct!=null?wpct+'%':'–')+(wpct!=null&&wpct>20?' ⚠':'')+'</span><span class="sa">'+yen(laborSum)+'</span></div></div>';
+  document.getElementById('salessum').innerHTML=scard(' 店舗（売上）',C.store)+scard(' 催事（製造数）',C.event)+scard('合計',C.total)+
+    '<div class="scard"><div class="sl">人件費（店舗スタッフ）</div><div class="sv"><span class="sp">うち交通費 '+yen(transSum)+'　人件費率 '+(wpct!=null?wpct+'%':'–')+(wpct!=null&&wpct>20?' ⚠':'')+'</span><span class="sa">'+yen(laborSum)+'</span></div></div>';
   const box=document.getElementById('salesdays');box.innerHTML='';
   C.days.forEach((d,i)=>{const el=document.createElement('div');el.className='ecard';
     el.innerHTML='<div class="eh">'+d.d+(i===sel?'<span class="chip ok" style="margin-left:8px;font-size:11px">今日</span>':'')+'<span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:400">回転 '+nz(d.kaiten)+'</span></div>'+
-      '<div class="erow"><div class="lbl">🏪店舗<span class="lbnote">売上</span></div><div class="kv">予算 <b>'+yen(d.storePlan)+'</b>　→　実績 <b>'+yen(d.storeActual)+'</b></div></div>'+
-      '<div class="erow"><div class="lbl">🎪催事<span class="lbnote">製造数</span></div><div class="kv">予算 <b>'+yen(d.eventPlan)+'</b>　→　実績 <b>'+yen(d.eventActual)+'</b></div></div>'+
-      '<div class="erow"><div class="lbl">👷人件費<span class="lbnote">店舗</span></div><div class="kv">'+(d.laborAir!=null?('<b>'+yen(d.laborAir)+'</b>（うち交通費 '+yen(d.transportAir||0)+'）　人件費率 '+(d.laborPct!=null?d.laborPct+'%':'–')):'–')+'</div>'+(d.laborAlert?'<span class="chip bad">⚠20%超</span>':(d.laborPct!=null?'<span class="chip ok">OK</span>':''))+'</div>';
+      '<div class="erow"><div class="lbl">店舗<span class="lbnote">売上</span></div><div class="kv">予算 <b>'+yen(d.storePlan)+'</b>　→　実績 <b>'+yen(d.storeActual)+'</b></div></div>'+
+      '<div class="erow"><div class="lbl">催事<span class="lbnote">製造数</span></div><div class="kv">予算 <b>'+yen(d.eventPlan)+'</b>　→　実績 <b>'+yen(d.eventActual)+'</b></div></div>'+
+      '<div class="erow"><div class="lbl">人件費<span class="lbnote">店舗</span></div><div class="kv">'+(d.laborAir!=null?('<b>'+yen(d.laborAir)+'</b>（うち交通費 '+yen(d.transportAir||0)+'）　人件費率 '+(d.laborPct!=null?d.laborPct+'%':'–')):'–')+'</div>'+(d.laborAlert?'<span class="chip bad">⚠20%超</span>':(d.laborPct!=null?'<span class="chip ok">OK</span>':''))+'</div>';
     box.appendChild(el);});}
 function numfmt(v){const s=(v==null?'':String(v)).trim();if(s==='')return '';const n=Number(s.replace(/,/g,''));return isFinite(n)?n.toLocaleString('ja-JP'):s;}
 function ankoCard(c,A,isShiro){
   if(!c)return '';
   const linked=c.url&&/^https?:/.test(c.url);
-  const sup=c.supplier?('<span class="sup">'+esc(c.supplier)+(linked?' ↗':'')+'</span>'):'';
-  const head=linked?('<a href="'+esc(c.url)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;width:100%">'+esc(c.name)+sup+'</a>'):('<span>'+esc(c.name)+'</span>'+sup);
-  const warn=c.emergencyBags>0?('<div class="aalert confirm">緊急追加が必要：今週いっぱい（日曜まで）に '+numfmt(c.emergencyG)+'g 不足（目安 '+c.emergencyBags+'袋）</div>'):'';
-  const carry=c.emergencyBags>0?'不足':('余り '+numfmt(c.carryoverG)+'g');
-  const jun=isShiro?('<div class="junin">旬どら100個あたりの白あん <input id="junrate" type="number" inputmode="decimal" value="'+(A.junRatePer100||0)+'"> g　<span>（通常発注対象の旬どら '+numfmt(A.junCountPeriod)+'個）</span></div>'+
+  const short=c.emergencyBags>0;
+  const st=short?['red','緊急追加']:(c.totalOrderBags>0?['amber','月曜に発注']:['green','十分']);
+  const sup=c.supplier?('<span class="tag">'+esc(c.supplier)+'</span>'):'';
+  const name=linked?('<a class="aname" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.name)+'<span class="chev">›</span></a>'):('<span class="aname">'+esc(c.name)+'</span>');
+  const use=Number(c.coverPeriodG)||0,stock=Number(c.stockG)||0,mx=Math.max(use,stock,1);
+  const bar='<div class="abar"><div class="abarl"><span>在庫 '+numfmt(stock)+'g</span><span>当週の使用 '+numfmt(use)+'g</span></div>'+
+    '<div class="track"><div class="fill '+(short?'red':'green')+'" style="width:'+Math.min(100,stock/mx*100).toFixed(1)+'%"></div><div class="aline" style="left:'+Math.min(100,use/mx*100).toFixed(1)+'%"></div></div></div>';
+  const warn=short?('<div class="aalert confirm">今週いっぱい（日曜まで）に '+numfmt(c.emergencyG)+'g 不足。目安 '+c.emergencyBags+'袋を緊急追加</div>'):'';
+  const carry=short?'<b class="neg">不足</b>':('<b>'+numfmt(c.carryoverG)+'g</b>');
+  const jun=isShiro?('<div class="junin">旬どら100個あたりの白あん <input id="junrate" type="number" inputmode="decimal" value="'+(A.junRatePer100||0)+'"> g<span class="jsub">通常発注対象の旬どら '+numfmt(A.junCountPeriod)+'個</span></div>'+
     '<div class="abreak">白どら分 '+numfmt(A.shiroBreakdown.shiroDoraG)+'g ＋ 旬どら分 '+numfmt(A.shiroBreakdown.shunDoraG)+'g'+((A.shiroBreakdown.matchaG||0)>0?' ＋ 抹茶分 '+numfmt(A.shiroBreakdown.matchaG)+'g':'')+'</div>'):'';
-  return '<div class="ankocard"><div class="ah">'+head+'</div>'+
-    warn+
+  return '<div class="ankocard lead-'+st[0]+'"><div class="ah"><div class="ahl">'+name+'<div class="meta">'+sup+'</div></div><span class="badge '+st[0]+'">'+st[1]+'</span></div>'+
+    bar+warn+
     '<div class="arow"><span class="lb">当週の使用</span><b>'+numfmt(c.coverPeriodG)+'g</b><span class="sub">'+A.coverPeriodLabel+'・'+c.coverPeriodBags+'袋</span></div>'+
     '<div class="arow"><span class="lb">現在庫</span><b>'+numfmt(c.stockBags)+'袋</b><span class="sub">'+numfmt(c.stockG)+'g</span></div>'+
-    '<div class="arow"><span class="lb">当週末の余り</span><b>'+carry+'</b><span class="sub">通常発注の調整に使う</span></div>'+
+    '<div class="arow"><span class="lb">当週末の余り</span>'+carry+'<span class="sub">通常発注の調整に使う</span></div>'+
     '<div class="arow"><span class="lb">通常発注対象</span><b>'+numfmt(c.orderPeriodG)+'g</b><span class="sub">'+A.orderPeriodLabel+'・'+c.orderPeriodBags+'袋</span></div>'+
     '<div class="arow"><span class="lb">発注計算</span><b>'+numfmt(c.regularOrderG)+'g</b><span class="sub">対象量−当週末の余り</span></div>'+
     jun+
-    '<div class="aorder">月曜朝の通常発注 <b>'+c.totalOrderBags+'袋</b></div></div>';
+    '<div class="aorder"><span>月曜朝の通常発注</span><span class="apill">'+c.totalOrderBags+'袋</span></div></div>';
+}
+function ankoHero(A){
+  const k=(n,lb,c)=>'<div class="kpi c-'+c+'"><div class="n">'+n+'</div><div class="lb">'+lb+'</div><div class="bar"></div></div>';
+  const t=A.tsubu||{},s=A.shiro||{};
+  return k((t.totalOrderBags??'–')+'<small>袋</small>','粒あん 月曜発注','red')+
+    k((s.totalOrderBags??'–')+'<small>袋</small>','白あん 月曜発注','blue')+
+    k((t.emergencyBags>0?t.emergencyBags:0)+'<small>袋</small>','粒あん 緊急追加',t.emergencyBags>0?'red':'green')+
+    k((s.emergencyBags>0?s.emergencyBags:0)+'<small>袋</small>','白あん 緊急追加',s.emergencyBags>0?'red':'green');
 }
 function renderAnko(A){
   const wrap=document.getElementById('ankolist');if(!wrap)return;
   const nx=document.getElementById('ankonext');if(nx)nx.textContent=A.nextTab?('　'+(A.orderPeriodLabel||'')+'（'+A.tab+'→'+A.nextTab+'）'):'　翌週タブなし';
   const al=document.getElementById('ankoalert');if(al){al.className='aalert '+(A.alert.level||'next');al.textContent=A.alert.text||'';}
+  const hero=document.getElementById('ankohero');if(hero)hero.innerHTML=ankoHero(A);
   wrap.innerHTML=ankoCard(A.tsubu,A,false)+ankoCard(A.shiro,A,true);
   const bindAnkoInput=(id,key)=>{
     const inp=document.getElementById(id);if(!inp)return;
@@ -1141,7 +1226,7 @@ function renderMatStock(V){
     const uw=r.orderUnitWord||'袋';
     const perPack=(r.orderUnit!=null&&String(r.orderUnit).trim()!=='')?(' ・ 1'+uw+numfmt(r.orderUnit)+(r.unit||'')):'';
     const bags=(r.orderBags!=null)?('（'+r.orderBags+uw+perPack+'）'):'';
-    const sub='推奨発注 '+numfmt(r.order)+(r.unit||'')+bags+' ・ 入荷 '+(r.arrive||'–')+(r.linked?(r.supplier?' ・ '+esc(r.supplier):''):' ・ 在庫未連携')+(r.ordered&&r.orderStatus?'<br><span class="ordtag">📦 '+esc(r.orderStatus)+'</span>':'');
+    const sub='推奨発注 '+numfmt(r.order)+(r.unit||'')+bags+' ・ 入荷 '+(r.arrive||'–')+(r.linked?(r.supplier?' ・ '+esc(r.supplier):''):' ・ 在庫未連携')+(r.ordered&&r.orderStatus?'<br><span class="ordtag">'+esc(r.orderStatus)+'</span>':'');
     const chip=r.ordered?'<span class="chip wait">発注済み</span>':(!r.linked?'<span class="chip na">未連携</span>':(r.need?invChip(r):'<span class="chip ok">OK</span>'));
     el.innerHTML='<div class="invn"><div class="invt">'+esc(r.name)+'</div><div class="invs">'+sub+'</div></div>'+
       '<div class="invq"><div class="invnum">'+(r.linked?nz(r.stock):'–')+'</div><div class="invmin">在庫 ・ 最低 '+(r.min==null?'–':nz(r.min))+'</div></div>'+chip;
@@ -1149,7 +1234,7 @@ function renderMatStock(V){
   const nd=document.getElementById('invneed');if(nd){nd.textContent=V.othersNeed?('　要発注 '+V.othersNeed+'件'):'';nd.style.color='var(--warn)';}
   const box=document.getElementById('invlist');if(box){box.innerHTML='';
     (V.others||[]).forEach(it=>{const el=document.createElement('div');el.className='invrow'+(it.ordered?' ordered':(it.need?' need':''));
-      const sub2=esc(it.category||'')+(it.supplier?' ・ '+esc(it.supplier):'')+(it.ordered&&it.orderStatus?'<br><span class="ordtag">📦 '+esc(it.orderStatus)+'</span>':'');
+      const sub2=esc(it.category||'')+(it.supplier?' ・ '+esc(it.supplier):'')+(it.ordered&&it.orderStatus?'<br><span class="ordtag">'+esc(it.orderStatus)+'</span>':'');
       const chip=it.ordered?'<span class="chip wait">発注済み</span>':(it.need?invChip(it):'<span class="chip ok">OK</span>');
       el.innerHTML='<div class="invn"><div class="invt">'+esc(it.name)+'</div><div class="invs">'+sub2+'</div></div>'+
         '<div class="invq"><div class="invnum">'+nz(it.total)+'</div><div class="invmin">最低 '+(it.min==null?'–':nz(it.min))+'</div></div>'+
