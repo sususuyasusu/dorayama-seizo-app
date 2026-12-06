@@ -25,7 +25,21 @@ def _load_deploy_hook_url():
     for line in env_path.read_text(encoding="utf-8").splitlines():
         if line.startswith("RENDER_DEPLOY_HOOK_URL="):
             return line.split("=", 1)[1].strip()
-    return None
+    return _hook_from_1password()
+
+
+def _hook_from_1password():
+    """.env に無ければ 1Password「DW-自動化／製造アプリ」から読む（2026-12-02）。値は表示しない。"""
+    import os
+    tok = Path.home() / ".config/op/dw-sa-token"
+    op = next((p for p in ("/opt/homebrew/bin/op", str(Path.home() / "bin/op")) if os.path.exists(p)), None)
+    if not op or not tok.exists():
+        return None
+    r = subprocess.run([op, "item", "get", "製造アプリ（dorayama-seizo-app）", "--vault", "DW-自動化",
+                        "--fields", "label=RENDER_DEPLOY_HOOK_URL", "--reveal"],
+                       capture_output=True, text=True, timeout=40,
+                       env={**os.environ, "OP_SERVICE_ACCOUNT_TOKEN": tok.read_text().strip()})
+    return r.stdout.strip() or None if r.returncode == 0 else None
 
 
 def _run(cmd, cwd=BASE):

@@ -436,6 +436,7 @@
   body:not(:has(#raw:not(.hide)))::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('/static/grain.png') repeat;background-size:200px 200px;opacity:.44;mix-blend-mode:overlay;}
   body:not(:has(#raw:not(.hide))) .wrap{background:transparent;color:var(--st-ink);box-shadow:none;}
   body:not(:has(#raw:not(.hide))) .hd{background:var(--st-bg);border-color:rgba(255,255,255,.14);color:var(--st-cream);box-shadow:none;}
+  body:not(:has(#raw:not(.hide))) .hd #logo{filter:brightness(0) invert(1);opacity:.95;}
   body:not(:has(#raw:not(.hide))) .hd b{font-family:inherit;font-weight:800;letter-spacing:.02em;color:var(--st-cream);}
   body:not(:has(#raw:not(.hide))) .hd select{background:var(--st-card);border-color:var(--st-line);color:var(--st-ink);border-radius:999px;font-weight:700;}
   body:not(:has(#raw:not(.hide))) #refreshbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:var(--st-cream);border-radius:50%;}

@@ -25,7 +25,39 @@ INITIAL_UPDATES = [
 ]
 
 
+def _unsynced_marks(src):
+    """出典欄（「 / 」区切り）のうち、アプリ追記・アプリ修正の印で、まだ「取り込み済み」が付いていないもの。
+    check_app_edits.py --mark-synced が、取り込んだ印に「（取り込み済み 日付）」を足す。"""
+    return [p for p in str(src).split(" / ")
+            if ("アプリ追記" in p or "アプリ修正" in p) and "取り込み済み" not in p]
+
+
+def _pending_app_changes():
+    """アプリ（右下の＋追加・鉛筆の修正）で追加・修正・削除したのに、まだ生成スクリプトへ取り込んでいない内容。
+    全置換するとこれらは消えるので、残っている間は止める。"""
+    sh = data_layer._spreadsheet()
+    pend = []
+    for v in manual_layer._ws(manual_layer.CONTENT_TAB, manual_layer.CONTENT_HEADER).get_all_values()[1:]:
+        if len(v) >= 6 and _unsynced_marks(v[5]):
+            pend.append("本文の行: %s | %s | %s" % (v[0], v[1], (v[3] or v[2])[:30]))
+    try:
+        for r in sh.worksheet("_manual_history").get_all_values()[1:]:
+            if len(r) >= 11 and not r[10].strip():
+                pend.append("記録: %s %s %s | %s" % (r[0], r[1], r[2], (r[8] or r[5])[:30]))
+    except Exception:
+        pass  # 記録タブがまだ無い＝アプリでの変更はまだ無い
+    return pend
+
+
 def main():
+    pend = _pending_app_changes()
+    if pend and "--force" not in sys.argv:
+        print("アプリでの追加・修正・削除が、まだ生成スクリプトに取り込まれていません（全置換すると消えます）:")
+        for p in pend[:30]:
+            print("  ", p)
+        print("→ 生成スクリプト(_build_station_manual.py)へ取り込んだあと、")
+        print("   python3 'どら山/マニュアル/check_app_edits.py' --mark-synced  を実行してからやり直してください（無視して進めるなら --force）")
+        sys.exit(2)
     cats = json.loads(SEED.read_text(encoding="utf-8"))
     rows = []
     for c in cats:
