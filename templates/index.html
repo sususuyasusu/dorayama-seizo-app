@@ -428,6 +428,110 @@
   body:not(:has(#raw:not(.hide))) #egg .batch .bn{color:#d9b26a;}                       /* 月水土=金茶 */
   body:not(:has(#raw:not(.hide))) #egg .bulkorder .boh{color:#e2938e;}                  /* 木=紅 */
   body:not(:has(#raw:not(.hide))) #egg .batch .bn:has(.daytag-main){color:#e2938e;}
+  /* ===== 在庫管理アプリのデザインを踏襲（深緑の背景＋クリーム色カード）2026-12-06 ===== */
+  body:not(:has(#raw:not(.hide))){--st-bg:#1d5b37;--st-card:#f4f3ec;--st-ink:#2a2420;--st-sub:#8a8178;--st-line:#e3ddd1;--st-cream:#f4f8ee;--st-onbg:#bcd3a8;--st-coral:#d8552c;--st-coralbg:#fcebe3;--st-red:#d23b32;--st-green:#5a9a1e;--st-greenbg:#eef6e2;--st-amber:#dd8a00;--st-amberbg:#fdf0d8;--st-blue:#2f7ed8;--st-bluebg:#e6effb;--st-gray:#f1ede6;--st-shadow:0 1px 2px rgba(60,40,20,.06),0 2px 10px rgba(60,40,20,.05);
+    --ink:#2a2420;--muted:#8a8178;--line:#e3ddd1;--info:#2f7ed8;--infobg:#e6effb;
+    background:var(--st-bg);color:var(--st-ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;}
+  body:not(:has(#raw:not(.hide)))::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('/static/bg-pattern-v2.svg') repeat;background-size:230px 230px;opacity:.10;}
+  body:not(:has(#raw:not(.hide)))::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('/static/grain.png') repeat;background-size:200px 200px;opacity:.44;mix-blend-mode:overlay;}
+  body:not(:has(#raw:not(.hide))) .wrap{background:transparent;color:var(--st-ink);box-shadow:none;}
+  body:not(:has(#raw:not(.hide))) .hd{background:var(--st-bg);border-color:rgba(255,255,255,.14);color:var(--st-cream);box-shadow:none;}
+  body:not(:has(#raw:not(.hide))) .hd b{font-family:inherit;font-weight:800;letter-spacing:.02em;color:var(--st-cream);}
+  body:not(:has(#raw:not(.hide))) .hd select{background:var(--st-card);border-color:var(--st-line);color:var(--st-ink);border-radius:999px;font-weight:700;}
+  body:not(:has(#raw:not(.hide))) #refreshbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:var(--st-cream);border-radius:50%;}
+  body:not(:has(#raw:not(.hide))) #make,
+  body:not(:has(#raw:not(.hide))) #egg,
+  body:not(:has(#raw:not(.hide))) #sales,
+  body:not(:has(#raw:not(.hide))) #anko,
+  body:not(:has(#raw:not(.hide))) #mat{background:transparent;color:var(--st-ink);}
+  /* 見出し：在庫アプリのグループ見出し（薄緑の文字＋細い線） */
+  body:not(:has(#raw:not(.hide))) .sec{font-family:inherit;font-weight:800;font-size:15px;color:var(--st-cream);border-bottom:1px solid rgba(255,255,255,.2);letter-spacing:.03em;}
+  body:not(:has(#raw:not(.hide))) .sec span{color:var(--st-onbg);font-weight:700;}
+  /* カード類：クリーム地・薄い枠・やわらかい影 */
+  body:not(:has(#raw:not(.hide))) .row,
+  body:not(:has(#raw:not(.hide))) .ecard,
+  body:not(:has(#raw:not(.hide))) .scard,
+  body:not(:has(#raw:not(.hide))) .batch,
+  body:not(:has(#raw:not(.hide))) .bulkorder,
+  body:not(:has(#raw:not(.hide))) .ankocard,
+  body:not(:has(#raw:not(.hide))) .ordergrp,
+  body:not(:has(#raw:not(.hide))) .orderrow,
+  body:not(:has(#raw:not(.hide))) .matwrap,
+  body:not(:has(#raw:not(.hide))) .invrow,
+  body:not(:has(#raw:not(.hide))) .rules,
+  body:not(:has(#raw:not(.hide))) #make .sum .card{background:var(--st-card);border-color:var(--st-line);color:var(--st-ink);box-shadow:var(--st-shadow);}
+  body:not(:has(#raw:not(.hide))) .ecard .eh,
+  body:not(:has(#raw:not(.hide))) #egg .ecard .eh,
+  body:not(:has(#raw:not(.hide))) .ankocard .ah,
+  body:not(:has(#raw:not(.hide))) .ordergrp .ogh{background:#fff;border-color:var(--st-line);color:var(--st-ink);font-family:inherit;font-weight:800;}
+  body:not(:has(#raw:not(.hide))) #egg .ecard .erow,
+  body:not(:has(#raw:not(.hide))) #salesdays .erow,
+  body:not(:has(#raw:not(.hide))) .bulkorder .bbrow{background:var(--st-card);border-color:var(--st-line);}
+  body:not(:has(#raw:not(.hide))) #egg .ecard .kv span{background:var(--st-gray);color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) #egg .ecard .kv b,
+  body:not(:has(#raw:not(.hide))) .nm .s b,
+  body:not(:has(#raw:not(.hide))) .kv b{color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) .arow,
+  body:not(:has(#raw:not(.hide))) .matwrap .matrow{border-color:var(--st-line);}
+  body:not(:has(#raw:not(.hide))) .muted,
+  body:not(:has(#raw:not(.hide))) .invs,
+  body:not(:has(#raw:not(.hide))) .invmin,
+  body:not(:has(#raw:not(.hide))) .os,
+  body:not(:has(#raw:not(.hide))) .sp,
+  body:not(:has(#raw:not(.hide))) .arow .lb,
+  body:not(:has(#raw:not(.hide))) .arow .sub{color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) .legend,
+  body:not(:has(#raw:not(.hide))) .note,
+  body:not(:has(#raw:not(.hide))) .matnote{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:var(--st-cream);}
+  body:not(:has(#raw:not(.hide))) .legend b{color:#fff !important;}
+  body:not(:has(#raw:not(.hide))) .eggrule{background:var(--st-amberbg);border-color:#f0d39a;color:#7a4c00;}
+  body:not(:has(#raw:not(.hide))) .wxline{background:var(--st-card);border-color:var(--st-line);color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) .todoln{background:var(--st-bluebg);color:#1d4f8a;}
+  body:not(:has(#raw:not(.hide))) .blk,
+  body:not(:has(#raw:not(.hide))) .day{background:var(--st-card);border-color:var(--st-line);color:var(--st-sub);font-weight:700;}
+  body:not(:has(#raw:not(.hide))) .blk.on,
+  body:not(:has(#raw:not(.hide))) .day.on{background:var(--st-ink);border-color:var(--st-ink);color:#fff;}
+  body:not(:has(#raw:not(.hide))) .eggorder label,
+  body:not(:has(#raw:not(.hide))) .input-box{background:#fff;border-color:var(--st-line);color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) .eggorder input,
+  body:not(:has(#raw:not(.hide))) .val,
+  body:not(:has(#raw:not(.hide))) .junin input{background:#fff;border-color:var(--st-line);color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) .smsbody,
+  body:not(:has(#raw:not(.hide))) .batch .bos,
+  body:not(:has(#raw:not(.hide))) .bulkorder .bos{background:var(--st-gray);color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) .orderrow.need,
+  body:not(:has(#raw:not(.hide))) .invrow.need{background:var(--st-coralbg);border-left:4px solid var(--st-coral);}
+  body:not(:has(#raw:not(.hide))) #egg .batch .bn,
+  body:not(:has(#raw:not(.hide))) #egg .batch .bn:has(.daytag-main),
+  body:not(:has(#raw:not(.hide))) #egg .bulkorder .boh{color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) #make .sum{background:transparent;}
+  body:not(:has(#raw:not(.hide))) #make .sum .card .l{color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) #make .sum .card .n{font-family:inherit;font-weight:800;color:var(--st-ink);}
+  /* あんこ発注：在庫アプリのヒーロー＆要発注カードの見せ方 */
+  body:not(:has(#raw:not(.hide))) #anko .ankocard{border-radius:13px;}
+  body:not(:has(#raw:not(.hide))) #anko .ankocard .ah{background:#fff;font-size:16px;}
+  body:not(:has(#raw:not(.hide))) #anko .ankocard .ah .sup{color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) #anko .arow b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--st-ink);}
+  body:not(:has(#raw:not(.hide))) #anko .aorder{background:var(--st-coralbg);color:#8a3b1c;border-top:1px solid #f1cbb9;font-weight:800;}
+  body:not(:has(#raw:not(.hide))) #anko .aorder b{color:var(--st-coral);font-size:24px;font-weight:800;}
+  body:not(:has(#raw:not(.hide))) #anko .abreak{background:var(--st-gray);color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) #anko .junin{background:#fff;color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) .aalert{background:var(--st-card);color:var(--st-ink);border:1px solid var(--st-line);box-shadow:var(--st-shadow);}
+  body:not(:has(#raw:not(.hide))) .aalert.confirm,
+  body:not(:has(#raw:not(.hide))) .aalert.late{background:#fde6e4;color:#a3221b;border:1px solid #f3c2bd;border-left:4px solid var(--st-red);}
+  body:not(:has(#raw:not(.hide))) .aalert.today{background:var(--st-amberbg);color:#7a4c00;border:1px solid #f0d39a;border-left:4px solid var(--st-amber);}
+  /* 左メニュー（広い画面）とスマホの下タブ */
+  body:not(:has(#raw:not(.hide))) .nav{background:var(--st-card);border-color:var(--st-line);}
+  body:not(:has(#raw:not(.hide))) .nav button{color:var(--st-sub);}
+  body:not(:has(#raw:not(.hide))) .nav button.on{color:var(--st-ink);font-weight:800;}
+  @media (min-width:900px){
+    body:not(:has(#raw:not(.hide))) .wrap{background:transparent;}
+    body:not(:has(#raw:not(.hide))) .nav{background:rgba(0,0,0,.18);border-right:1px solid rgba(255,255,255,.14);}
+    body:not(:has(#raw:not(.hide))) .nav:before{color:var(--st-cream);font-family:inherit;font-weight:800;border-color:rgba(255,255,255,.2);}
+    body:not(:has(#raw:not(.hide))) .nav button{color:var(--st-cream);font-weight:700;}
+    body:not(:has(#raw:not(.hide))) .nav button.on{background:var(--st-card);color:var(--st-ink);}
+    body:not(:has(#raw:not(.hide))) .hd{background:var(--st-bg);}
+  }
 </style>
 </head>
 <body>
