@@ -31,7 +31,7 @@ import target_settings_layer
 
 BASE = Path(__file__).parent
 STATIC = (BASE / "static").resolve()
-MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
 
 def week_payload(tab=None):
