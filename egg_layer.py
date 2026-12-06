@@ -109,11 +109,58 @@ def _apply_actual_kaiten(batches, cur_tab):
         b["whiteKg"] = _fmt(wkg)
         b["whiteBags"] = str(_bags(wkg, 0.75, WHITE_BAG_THR))  # 端数4回転以上で+1袋
 
+def _apply_reserve(batches, g, cur_tab):
+    """翌週の便別発注を『繰り越しのうち EGG_RESERVE_ROT 回転は残す』で引き直す（2026-12-06）。
+    便がカバーする製造回転 −（今週日曜の見込み在庫 − その便が届くまでに使う分 − 残す分）。
+    必要な数字が揃わない便はシートの値のまま。"""
+    try:
+        _kp, ka, _inc = _next_week_kaiten(cur_tab)
+        if not ka:
+            return
+        rot = list(ka) if sum(ka) > 0 else list(_kp or [0] * 7)
+        nxt_tab = None
+        cm = data_layer.tab_monday(str(cur_tab))
+        if cm is not None:
+            from datetime import timedelta
+            nm = cm + timedelta(days=7)
+            nxt_tab = f"{nm.month:02d}{nm.day:02d}"
+        kp2, ka2, _ = _next_week_kaiten(nxt_tab) if nxt_tab else (None, None, None)
+        rot2 = (list(ka2) if ka2 and sum(ka2) > 0 else list(kp2 or [0] * 7))
+        sun_y, sun_w = _num(g(12, 52)), _num(g(12, 53))
+        if sun_y <= 0 and sun_w <= 0:
+            return
+        for b in batches:
+            idx = _batch_day_indices(b["name"])
+            if not idx:
+                continue
+            first = idx[0]
+            cover = 0.0
+            seen_wrap = False
+            for k, i in enumerate(idx):
+                if k > 0 and i < idx[k - 1]:
+                    seen_wrap = True
+                cover += rot2[i] if seen_wrap else rot[i]
+            used = sum(rot[:first])
+            for key, sun in (("yolkKai", sun_y), ("whiteKai", sun_w)):
+                carry = max(0.0, sun - used)
+                b[key] = str(max(0.0, cover - max(0.0, carry - EGG_RESERVE_ROT)))
+        for b in batches:
+            yk, wk = _num(b["yolkKai"]), _num(b["whiteKai"])
+            ykg, wkg = yk * 0.4, wk * 0.75
+            f = lambda v: str(int(v)) if v == int(v) else f"{v:.1f}"
+            b.update(yolkKai=f(yk), yolkKg=f(ykg), yolkBags=str(_bags(ykg, 0.4, YOLK_BAG_THR)),
+                     whiteKai=f(wk), whiteKg=f(wkg), whiteBags=str(_bags(wkg, 0.75, WHITE_BAG_THR)))
+    except Exception:
+        return
+
+
 # 袋数の丸めルール（画面ヘッダーの表記と一致）:
 #  端数（5kg袋に満たない残り）が、卵黄は7回転以上・卵白は4回転以上で初めて+1袋。
 #  卵黄6回転以下・卵白3回転以下の端数は切り捨て（発注しない）。1回転=卵黄400g/卵白750g。
-YOLK_BAG_THR = 7    # 卵黄: 端数7回転(2.8kg)以上で+1袋
-WHITE_BAG_THR = 4   # 卵白: 端数4回転(3.0kg)以上で+1袋
+YOLK_BAG_THR = 5    # 卵黄: 端数5回転(2.0kg)以上で+1袋（2026-12-06 旧7。実発注の上乗せに合わせる）
+WHITE_BAG_THR = 3   # 卵白: 端数3回転(2.25kg)以上で+1袋（2026-12-06 旧4）
+# 繰り越し在庫のうち、この回転ぶんは当てにせず手元に残す（計量日の在庫切れ防止）。2026-12-06 本人指示。
+EGG_RESERVE_ROT = 10
 
 
 def _bags(kg, per_rot, thr):
@@ -198,7 +245,7 @@ def _white_coverage_line(wd, prod_by_wd, next_act, incoming_by_wd, stock_by_wd):
         rot += sum(next_act[i] for i in cfg["next"])
     if rot <= 0:
         return None
-    net_rot = max(0.0, rot - stock_by_wd.get(wd, 0.0))
+    net_rot = max(0.0, rot - max(0.0, stock_by_wd.get(wd, 0.0) - EGG_RESERVE_ROT))
     target_bags = _bags(net_rot * 0.75, 0.75, WHITE_BAG_THR)   # 端数4回転以上で+1袋
     kg = target_bags * 5
     arrive = cfg["arrive"]
@@ -237,7 +284,7 @@ def _yolk_coverage_line(wd, prod_by_wd, next_act, incoming_by_wd, stock_by_wd):
     if rot <= 0:
         return None
     need_kg = rot * 0.4
-    stock_kg = stock_by_wd.get(wd, 0.0) * 0.4
+    stock_kg = max(0.0, stock_by_wd.get(wd, 0.0) - EGG_RESERVE_ROT) * 0.4
     net_kg = max(0.0, need_kg - stock_kg)
     target_bags = _bags(net_kg, 0.4, YOLK_BAG_THR)   # 端数7回転以上で+1袋
     kg = target_bags * 5
@@ -411,6 +458,7 @@ def get_egg_nav(tab=None):
 
     # スプレッドシートのバッチ数式は予定ベース → 実績回転数で上書き補正
     _apply_actual_kaiten(batches, ws.title)
+    _apply_reserve(batches, g, ws.title)
 
     # 各便の「発注済(届く)」= 翌週タブの届く回転を袋換算して付与（もともと発注した数の表示用）
     _kp2, _ka2, next_inc = _next_week_kaiten(ws.title)
