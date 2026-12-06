@@ -1289,7 +1289,7 @@ async function loadRawGrid(tab){const box=document.getElementById('rawgrid');box
 let zoom=1;
 function applyZoom(){document.documentElement.style.setProperty('--rawzoom',zoom.toFixed(2));}
 function zoomStep(d){zoom=Math.max(0.35,Math.min(2.4,+(zoom+d*0.15).toFixed(2)));applyZoom();}
-init();
+init();(function(){const h=(location.hash||"").slice(1);if(SC.includes(h))show(h);})();
 </script>
 </body>
 </html>
