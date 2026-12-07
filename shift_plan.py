@@ -119,4 +119,29 @@ def build(tab, batches):
         reason = ["便ごとの人数の差が小さい（15%未満）ので、今の配分のままでよい。"]
         summary = "今週はずらさなくてよい"
     return {"ok": True, "summary": summary, "moved": bool(best), "reason": reason,
-            "rows": rows, "updated": upd}
+            "rows": rows, "updated": upd, "thisWeek": _this_week(mon - dt.timedelta(days=7), by)}
+
+
+def _this_week(mon, by):
+    """今週の木便（月曜締切）と土便（水曜締切）の間で卵白1袋を動かすかどうか。
+    早く届く木便へ寄せる向きだけ。袋数は画面側で「届く」から出すのでここでは差分だけ返す。"""
+    thu = [_day(mon + dt.timedelta(days=o), by) for o in COVER["木"]]
+    sat = [_day(mon + dt.timedelta(days=o), by) for o in COVER["土"]]
+
+    def avg(ds):
+        k = [x for x in ds if x["n"] > 0]
+        return round(sum(x["hours"] for x in k) / len(k), 1) if k else None
+    a, b = avg(thu), avg(sat)
+    if not a or not b:
+        return {"move": 0, "why": "今週分のシフトが足りないので判定できません"}
+    gap = a / b - 1
+    busy = max(thu, key=lambda x: x["hours"])
+    days_t = "・".join(f"{x['date']}（{x['wd']}）{x['n']}人{x['hours']}時間" for x in thu)
+    days_s = "・".join(f"{x['date']}（{x['wd']}）{x['n']}人{x['hours']}時間" for x in sat)
+    if gap >= THRESH:
+        return {"move": 1, "thuAvg": a, "satAvg": b, "gapPct": round(gap * 100),
+                "thuDays": days_t, "satDays": days_s,
+                "why": f"木便の受け持ち（{days_t}）は1日平均{a}時間で、土便の受け持ち（{days_s}）の平均{b}時間より"
+                       f"{round(gap*100)}%多い。いちばん多いのは{busy['date']}（{busy['wd']}）。卵白を1袋、木便へ寄せる。"}
+    return {"move": 0, "thuAvg": a, "satAvg": b, "gapPct": round(gap * 100),
+            "why": f"木便の受け持ち平均{a}時間・土便{b}時間で差が小さいので、シフトからはずらさなくてよい。"}
