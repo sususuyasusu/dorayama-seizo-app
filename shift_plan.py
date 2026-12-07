@@ -17,6 +17,7 @@ _CACHE = {"t": 0, "by": None, "upd": ""}
 WD = "月火水木金土日"
 COVER = {"火": (2, 3), "木": (4, 5), "土": (6, 7, 8)}  # 対象週の月曜からの日数
 THRESH = 0.15
+WEIGH = {"火": 1, "木": 3, "土": 5}  # 便が届いて計量する日（対象週の月曜からの日数）
 
 
 def _shift_by_date():
@@ -40,8 +41,8 @@ def _hours(t):
     m = re.match(r"(\d+):(\d+)-(\d+):(\d+)", t or "")
     if not m:
         return None
-    a = int(m[1]) * 60 + int(m[2])
-    b = int(m[3]) * 60 + int(m[4])
+    a = max(int(m[1]) * 60 + int(m[2]), 7 * 60)
+    b = min(int(m[3]) * 60 + int(m[4]), 16 * 60)
     return max(0, b - a) / 60
 
 
@@ -49,7 +50,7 @@ def _day(d, by):
     people, hrs = [], 0.0
     for name, t in by.get(d.isoformat(), []):
         h = _hours(t)
-        if h is None:  # 催事・休み
+        if not h:  # 催事・休み・製造時間外（夕方・夜）だけの人
             continue
         people.append({"name": name.split()[0], "time": t})
         hrs += h
@@ -78,63 +79,53 @@ def build(tab, batches):
     if not by:
         return {"ok": False, "why": "シフトがまだ取り込まれていません"}
 
+    # 計量は届いた日にする（本人 2026-12-07）。便ごとに比べるのは「届く日＝計量日」の人手だけ。
     rows = []
-    for key, offs in COVER.items():
+    for key in ("火", "木", "土"):
         b = next((x for x in batches if (x.get("name") or "").startswith(key)), None)
-        days = [_day(mon + dt.timedelta(days=o), by) for o in offs]
-        known = [x for x in days if x["n"] > 0]
-        avg = sum(x["hours"] for x in known) / len(known) if known else None
-        rows.append({"bin": key + "曜便", "days": days, "avgHours": round(avg, 1) if avg else None,
+        d = _day(mon + dt.timedelta(days=WEIGH[key]), by)
+        rows.append({"bin": key + "曜便", "days": [d], "avgHours": d["hours"] if d["n"] else None,
                      "white": _bag(b.get("whiteBags")) if b else 0,
                      "yolk": _bag(b.get("yolkBags")) if b else 0})
 
-    idx = {"火": 0, "木": 1, "土": 2}
     best = None
-    for donor, target in (("土", "木"), ("木", "火"), ("土", "火")):
-        d, t = rows[idx[donor]], rows[idx[target]]
-        if not d["avgHours"] or not t["avgHours"] or d["white"] < 3:
-            continue
-        gap = t["avgHours"] / d["avgHours"] - 1
-        if gap >= THRESH and (best is None or gap > best[2]):
-            best = (donor, target, gap)
+    for i, t in enumerate(rows):
+        for j, d in enumerate(rows):
+            if abs(i - j) != 1 or not t["avgHours"] or not d["avgHours"] or d["white"] < 2:
+                continue
+            gap = t["avgHours"] / d["avgHours"] - 1
+            if gap >= THRESH and (best is None or gap > best[2]):
+                best = (j, i, gap)
 
     for r in rows:
         r["whiteNew"] = r["white"]
     if best:
-        donor, target, gap = best
-        rows[idx[donor]]["whiteNew"] -= 1
-        rows[idx[target]]["whiteNew"] += 1
-        D, T = rows[idx[donor]], rows[idx[target]]
-        busy = max(T["days"], key=lambda x: x["hours"])
-        reason = [f"人手（1日平均）{T['bin']} {T['avgHours']}h ＞ {D['bin']} {D['avgHours']}h（+{round(gap*100)}%）。卵黄は据え置き。"]
+        j, i, gap = best
+        rows[j]["whiteNew"] -= 1
+        rows[i]["whiteNew"] += 1
+        D, T = rows[j], rows[i]
+        reason = [f"計量日の人手 {T['bin']}（{T['days'][0]['date']}）{T['avgHours']}h ＞ {D['bin']}（{D['days'][0]['date']}）{D['avgHours']}h（+{round(gap*100)}%）。"
+                  "1袋動かしても10回転の余裕の内。卵黄は据え置き。"]
         summary = f"卵白を1袋、{D['bin']}から{T['bin']}へ（{D['white']}→{D['whiteNew']}袋／{T['white']}→{T['whiteNew']}袋）"
     else:
-        reason = ["便ごとの人手の差が小さい（15%未満）。"]
+        reason = ["計量日の人手の差が小さい（15%未満）。"]
         summary = "今週はずらさなくてよい"
     return {"ok": True, "summary": summary, "moved": bool(best), "reason": reason,
             "rows": rows, "updated": upd, "thisWeek": _this_week(mon - dt.timedelta(days=7), by)}
 
 
 def _this_week(mon, by):
-    """今週の木便（月曜締切）と土便（水曜締切）の間で卵白1袋を動かすかどうか。
-    早く届く木便へ寄せる向きだけ。袋数は画面側で「届く」から出すのでここでは差分だけ返す。"""
-    thu = [_day(mon + dt.timedelta(days=o), by) for o in COVER["木"]]
-    sat = [_day(mon + dt.timedelta(days=o), by) for o in COVER["土"]]
-
-    def avg(ds):
-        k = [x for x in ds if x["n"] > 0]
-        return round(sum(x["hours"] for x in k) / len(k), 1) if k else None
-    a, b = avg(thu), avg(sat)
-    if not a or not b:
-        return {"move": 0, "why": "今週分のシフトが足りないので判定できません"}
-    gap = a / b - 1
-    busy = max(thu, key=lambda x: x["hours"])
-    days_t = "・".join(f"{x['date']}（{x['wd']}）{x['n']}人{x['hours']}時間" for x in thu)
-    days_s = "・".join(f"{x['date']}（{x['wd']}）{x['n']}人{x['hours']}時間" for x in sat)
-    if gap >= THRESH:
-        return {"move": 1, "thuAvg": a, "satAvg": b, "gapPct": round(gap * 100),
-                "thuDays": days_t, "satDays": days_s,
-                "why": f"木便の受け持ち（{days_t}）は1日平均{a}時間で、土便の受け持ち（{days_s}）の平均{b}時間より"
-                       f"{round(gap*100)}%多い。いちばん多いのは{busy['date']}（{busy['wd']}）。卵白を1袋、木便へ寄せる。"}
-    return {"move": 0, "thuAvg": a, "satAvg": b, "gapPct": round(gap * 100),
-            "why": f"木便の受け持ち平均{a}時間・土便{b}時間で差が小さいので、シフトからはずらさなくてよい。"}
+    """今週の木便（月締切）と土便（水締切）。計量日＝木曜と土曜の人手だけを比べる。
+    move=+1: 木便へ寄せる（木+1・土-1）／move=-1: 土便へ寄せる（木-1・土+1）。"""
+    thu = _day(mon + dt.timedelta(days=WEIGH["木"]), by)
+    sat = _day(mon + dt.timedelta(days=WEIGH["土"]), by)
+    a, b = thu["hours"], sat["hours"]
+    base = {"thuAvg": a, "satAvg": b, "thuN": thu["n"], "satN": sat["n"],
+            "thuDate": thu["date"], "satDate": sat["date"]}
+    if not thu["n"] or not sat["n"]:
+        return dict(base, move=0, gapPct=0)
+    if a / b - 1 >= THRESH:
+        return dict(base, move=1, gapPct=round((a / b - 1) * 100))
+    if b / a - 1 >= THRESH:
+        return dict(base, move=-1, gapPct=round((b / a - 1) * 100))
+    return dict(base, move=0, gapPct=round(abs(a / b - 1) * 100))

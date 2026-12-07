@@ -713,7 +713,7 @@ body::before{animation:bgslide 26s linear infinite;will-change:background-positi
 <ul><li>数字は<b>営業終了後の残り</b>。1回転＝卵黄400g・卵白750g、1袋5kg。</li>
 <li>締切：<b>月</b>＝今週の木便／<b>水</b>＝今週の土便／<b>木</b>＝翌週3便を新規／<b>土</b>＝翌週の火便。発注後はLINEで「卵発注」。</li>
 <li>推奨袋数：10回転の余裕を残す。端数は卵黄5回転・卵白3回転以上で1袋足す。卵白だけの納品は不可。</li>
-<li>シフト案：人手が15%以上多い日を受け持つ<b>早い便へ卵白1袋</b>寄せる（合計は同じ）。在庫の「やること」が優先。</li></ul>
+<li>シフト案：便が届く日＝計量日。<b>計量日の人手が15%以上多い便へ卵白1袋</b>寄せる（合計は同じ・10回転の余裕の内）。在庫の「やること」が優先。</li></ul>
 </div></details>
     <div id="eggdaylist"></div>
     <div class="sec">今週の発注作業</div>
@@ -990,13 +990,13 @@ function renderEggShift(S){
   if(!S){el.style.display='none';return;}
   el.style.display='';
   const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M18 19a5 5 0 0 0-2.5-4.3"/></svg>';
-  let h='<div class="sh-h">'+icon+'シフト人数で見た来週の便の配分（卵白）</div>';
+  let h='<div class="sh-h">'+icon+'計量日の人手で見た来週の便の配分（卵白）</div>';
   if(!S.ok){el.innerHTML=h+'<div class="sh-foot">'+esc(S.why||'')+'</div>';return;}
   h+='<div class="sh-sum'+(S.moved?'':' ok')+'">'+esc(S.summary)+'</div><div class="sh-grid">';
   let mx=1;S.rows.forEach(r=>r.days.forEach(d=>{if(d.hours>mx)mx=d.hours;}));
   S.rows.forEach(r=>{
     const up=r.whiteNew>r.white,dn=r.whiteNew<r.white;
-    h+='<div class="sh-bin'+(up?' up':'')+'"><div class="sh-bn"><span>'+esc(r.bin)+'</span><span>平均'+(r.avgHours==null?'–':r.avgHours)+'時間</span></div>';
+    h+='<div class="sh-bin'+(up?' up':'')+'"><div class="sh-bn"><span>'+esc(r.bin)+'</span><span>計量日</span></div>';
     h+='<div class="sh-bags">卵白 '+(up||dn?(r.white+'→<b>'+r.whiteNew+'袋</b>'):('<b>'+r.white+'袋</b>（そのまま）'))+'・卵黄 '+r.yolk+'袋（そのまま）</div>';
     r.days.forEach(d=>{
       h+='<div class="sh-day"><div class="t"><span>'+esc(d.date)+'（'+esc(d.wd)+'）</span><span>'+d.n+'人・'+d.hours+'時間</span></div>';
@@ -1051,11 +1051,11 @@ function renderEgg(E){
   const shiftTW=(E.shiftPlan&&E.shiftPlan.thisWeek)||null;
   function shiftLine(dayChar){
     if(!shiftTW)return '';
-    if(!shiftTW.move)return '<div class="shtw ok">シフト：差が小さい → そのまま</div>';
-    const up='金土の人手が'+shiftTW.gapPct+'%多い（'+shiftTW.thuAvg+'h／'+shiftTW.satAvg+'h）';
-    return dayChar==='月'
-      ? '<div class="shtw">シフト：<b>卵白＋1袋</b>　'+up+'</div>'
-      : '<div class="shtw">シフト：<b>木便を＋1袋した時だけ 卵白−1袋</b></div>';
+    const w='計量日の人手 木'+shiftTW.thuDate+' '+shiftTW.thuN+'人'+shiftTW.thuAvg+'h／土'+shiftTW.satDate+' '+shiftTW.satN+'人'+shiftTW.satAvg+'h';
+    if(!shiftTW.move)return '<div class="shtw ok">シフト：差が小さい → そのまま（'+w+'）</div>';
+    const toThu=shiftTW.move>0;
+    const act=dayChar==='月'?(toThu?'卵白＋1袋':'卵白−1袋'):(toThu?'木便を＋1袋した時だけ 卵白−1袋':'木便を−1袋した時だけ 卵白＋1袋');
+    return '<div class="shtw">シフト：<b>'+act+'</b>　'+w+'</div>';
   }
   function changeBlock(dayChar,hint,day){
     const yc=parseTodoChange(day&&day.yolk&&day.yolk.todo),wc=parseTodoChange(day&&day.white&&day.white.todo);
@@ -1066,7 +1066,7 @@ function renderEgg(E){
       const k0=dd0&&dd0.white?parseFloat(dd0.white.incoming):NaN,y0=dd0&&dd0.yolk?parseFloat(dd0.yolk.incoming):NaN;
       const cW=isNaN(k0)?null:Math.round(k0*0.75/5),cY=isNaN(y0)?null:Math.round(y0*0.4/5);
       if(shiftTW&&shiftTW.move&&cW!=null&&cY!=null){
-        const rW=dayChar==='月'?cW+1:Math.max(0,cW-1);
+        const sg=(dayChar==='月'?1:-1)*shiftTW.move;const rW=Math.max(0,cW+sg);
         el.innerHTML='<div class="bn"><span class="daytag">'+dayChar+'</span>今週の'+esc(delivery)+'を変更</div><div class="bd">在庫からは変更不要</div>'+shiftLine(dayChar)+orderInput('今週の'+hint,cY,rW,true,cY,cW,cY,rW);
       }else{
         el.innerHTML='<div class="bn"><span class="daytag">'+dayChar+'</span>今週の'+esc(delivery)+'を変更</div><div class="bd">そのまま（変更不要）</div>'+shiftLine(dayChar);
