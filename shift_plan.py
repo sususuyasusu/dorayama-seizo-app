@@ -106,17 +106,10 @@ def build(tab, batches):
         rows[idx[target]]["whiteNew"] += 1
         D, T = rows[idx[donor]], rows[idx[target]]
         busy = max(T["days"], key=lambda x: x["hours"])
-        reason = [
-            f"{T['bin']}が受け持つ日は店内が1日平均{T['avgHours']}時間（人の時間の合計）で、"
-            f"{D['bin']}の受け持ち日（平均{D['avgHours']}時間）より{round(gap*100)}%多い。"
-            f"いちばん多いのは{busy['date']}（{busy['wd']}）の{busy['n']}人・{busy['hours']}時間。",
-            "人の多い日の前に卵白が手元にあれば、計量をまとめて進められ、品切れの心配も減る。",
-            f"{D['bin']}を1袋減らしても、早めに届いた1袋がそのまま残るので後の日は足りる。週の合計は同じ。",
-            "卵黄は1袋が約12回転分と大きいので動かさない。",
-        ]
+        reason = [f"人手（1日平均）{T['bin']} {T['avgHours']}h ＞ {D['bin']} {D['avgHours']}h（+{round(gap*100)}%）。卵黄は据え置き。"]
         summary = f"卵白を1袋、{D['bin']}から{T['bin']}へ（{D['white']}→{D['whiteNew']}袋／{T['white']}→{T['whiteNew']}袋）"
     else:
-        reason = ["便ごとの人数の差が小さい（15%未満）ので、今の配分のままでよい。"]
+        reason = ["便ごとの人手の差が小さい（15%未満）。"]
         summary = "今週はずらさなくてよい"
     return {"ok": True, "summary": summary, "moved": bool(best), "reason": reason,
             "rows": rows, "updated": upd, "thisWeek": _this_week(mon - dt.timedelta(days=7), by)}
