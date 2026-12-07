@@ -11,7 +11,7 @@ import os
 import sys
 from pathlib import Path
 
-BUD = Path("/Users/suzuki3/Library/CloudStorage/Dropbox-Detale/D& W/どら山/過去/dw_budget_profit_sheets_automation")
+BUD = Path(os.environ.get("DW_BUD_DIR", "/Users/suzuki3/Library/CloudStorage/Dropbox-Detale/D& W/どら山/過去/dw_budget_profit_sheets_automation"))
 sys.path.insert(0, str(BUD))
 sys.path.insert(0, str(BUD / "src"))
 try:
@@ -129,7 +129,7 @@ def main():
     if sh is None:
         import gspread
         from google.oauth2.service_account import Credentials
-        cred = "/Users/suzuki3/Library/CloudStorage/Dropbox-Detale/D& W/どら山/過去/dw_budget_profit_sheets_automation/config/google_credentials.json"
+        cred = str(BUD / "config/google_credentials.json")
         gc = gspread.authorize(Credentials.from_service_account_file(cred, scopes=["https://www.googleapis.com/auth/spreadsheets"]))
         sh = gc.open_by_key(data_layer.SHEET_ID)
     try:
