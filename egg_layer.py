@@ -494,4 +494,12 @@ def get_egg_nav(tab=None):
     return {"tab": ws.title, "title": title, "note": note,
             "syCol": syCol, "swCol": swCol, "ruleY": ruleY, "ruleW": ruleW,
             "days": days, "batches": batches, "guide": guide, "rules": rules,
-            "ordered": ordered}
+            "ordered": ordered, "shiftPlan": _shift_plan(ws.title, batches)}
+
+
+def _shift_plan(tab, batches):
+    try:
+        import shift_plan
+        return shift_plan.build(tab, batches)
+    except Exception as e:
+        return {"ok": False, "why": f"シフト案を作れませんでした（{e.__class__.__name__}）"}
