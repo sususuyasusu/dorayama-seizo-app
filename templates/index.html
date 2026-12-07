@@ -642,7 +642,7 @@
 #eggshift{margin:0 14px 12px;background:#f4f3ec;border-radius:16px;padding:14px 16px;color:#2a2420;font-weight:700}
 @media(min-width:760px){#eggshift{margin:0 0 12px}}
 #eggshift .sh-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
-#eggshift .sh-h svg{width:20px;height:20px;flex:none}
+#eggshift .sh-h svg{width:20px!important;height:20px!important;flex:none!important;max-width:20px!important}
 #eggshift .sh-sum{margin:8px 0 10px;font-size:15px;font-weight:800;color:#d8552c}
 #eggshift .sh-sum.ok{color:#5a9a1e}
 #eggshift .sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -960,7 +960,7 @@ function renderEggShift(S){
   const el=document.getElementById('eggshift');if(!el)return;
   if(!S){el.style.display='none';return;}
   el.style.display='';
-  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M18 19a5 5 0 0 0-2.5-4.3"/></svg>';
+  const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M18 19a5 5 0 0 0-2.5-4.3"/></svg>';
   let h='<div class="sh-h">'+icon+'シフト人数で見た来週の便の配分（卵白）</div>';
   if(!S.ok){el.innerHTML=h+'<div class="sh-foot">'+esc(S.why||'')+'</div>';return;}
   h+='<div class="sh-sum'+(S.moved?'':' ok')+'">'+esc(S.summary)+'</div><div class="sh-grid">';
