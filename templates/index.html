@@ -660,6 +660,13 @@
 #eggshift .sh-ppl{color:#8a8178;font-size:11px;font-weight:600;margin-top:2px;line-height:1.4}
 #eggshift ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;font-weight:600;line-height:1.6}
 #eggshift .sh-foot{font-size:11px;color:#8a8178;margin-top:6px;font-weight:600}
+
+/* 背景の模様を流す（在庫管理アプリと同じ動き） */
+@keyframes bgslide{from{background-position:0 0}to{background-position:-230px 0}}
+body::before{animation:bgslide 26s linear infinite;will-change:background-position}
+.hd{isolation:isolate}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/static/bg-pattern-v2.svg') repeat fixed;background-size:230px 230px;opacity:.10;animation:bgslide 26s linear infinite}
+@media (prefers-reduced-motion:reduce){body::before,.hd::before{animation:none}}
 </style>
 </head>
 <body>
