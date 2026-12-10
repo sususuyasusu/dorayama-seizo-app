@@ -54,7 +54,54 @@ def load_input(path: str | None, url: str) -> dict:
     return fetch_json(url)
 
 
-def evaluate(data: dict, target: str) -> dict:
+def month_range(target: str) -> tuple[str, str]:
+    y, m = int(target[:4]), int(target[5:7])
+    ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+    last = date(ny, nm, 1).toordinal() - 1
+    return f"{target}-01", date.fromordinal(last).isoformat()
+
+
+def shop_check(target: str, today: date | None = None) -> dict | None:
+    """自社オンラインショップの月の売上（2026-11 切り替え）。SHOP_URL 未設定なら None（項目を出さない）。
+    freeeに計上するのは「支払い方法＝オンライン決済」の行だけ（店頭払いはAirレジに入るので足すと二重）。
+    入金は Stripe→PayPay銀行（売上−手数料3.6%）。Stripeの入金・手数料は freee の明細で確かめる（このツールでは見ない）。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import shop_feed
+
+    if not shop_feed.enabled():
+        return None
+    today = today or date.today()
+    start, end = month_range(target)
+    item = {"id": "online_shop", "label": "自社ショップ売上（オンライン決済）", "ready": False, "amount": None,
+            "status": "未取得"}
+    if today.isoformat() <= end:
+        item["status"] = "月の途中"
+        return item
+    try:
+        rows = shop_feed.sales_rows(start, end)
+    except Exception as ex:  # 読めないときは0円にしない
+        item["status"] = f"ショップの売上CSVを読めない（{str(ex)[:60]}）"
+        return item
+    online = [r for r in rows if r.get("支払い方法") == "オンライン決済" and r.get("売上日") != "合計"]
+    counter = [r for r in rows if r.get("支払い方法") == "店頭支払い"]
+    by_rate: dict[str, int] = {}
+    for r in online:
+        by_rate[r["税率"]] = by_rate.get(r["税率"], 0) + int(r["金額（税込）"])
+    total = sum(by_rate.values())
+    if not online:  # その月にオンライン決済の注文が無い（公開前の月など）→ 照合するものが無いので揃っている
+        item.update({"ready": True, "amount": 0, "status": "この月のオンライン決済の注文なし"})
+        return item
+    item.update({
+        "amount": total,
+        "byTaxRate": by_rate,
+        "storePaymentExcluded": sum(int(r["金額（税込）"]) for r in counter),
+        "expectedStripeFee": round(total * 0.036),
+        "status": "CSV取得済み・Stripe入金の照合待ち",
+    })
+    return item
+
+
+def evaluate(data: dict, target: str, shop: dict | None = None) -> dict:
     key = month_key(target)
     fixed_rows = (data.get("fixed") or {}).get("history") or []
     fixed = next((row for row in fixed_rows if row.get("key") == key), None)
@@ -107,6 +154,10 @@ def evaluate(data: dict, target: str) -> dict:
             "status": cost_month.get("status") if cost_month else "未取得",
         },
     ]
+    if shop is not None:
+        # ショップ分は「月の売上CSVが取れた」だけでは確定にしない。Stripeの入金（売上−手数料）を freee 明細で
+        # 確かめたら --shop-confirmed で渡す（未確認を0円や確定にしない）
+        checks.append(shop)
     ready = all(item["ready"] for item in checks)
     # アプリ側の「確定に必要なもの」（closeStatus）が最新の正本。無いときだけ固定の一覧を使う
     close_status = data.get("closeStatus") or {}
@@ -120,6 +171,9 @@ def evaluate(data: dict, target: str) -> dict:
             target,
             ["催事精算・給与・決済手数料・未処理経費・減価償却の月次資料"],
         )
+    if shop is not None and not shop["ready"]:
+        blockers = list(blockers) + [
+            "自社ショップの月合計（/admin/sales.csv のオンライン決済の行）とStripeの入金・手数料（3.6%）"]
     return {
         "targetMonth": target,
         "ready": ready,
@@ -149,11 +203,16 @@ def main() -> int:
     parser.add_argument("--url", default=DEFAULT_URL)
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--require-ready", action="store_true")
+    parser.add_argument("--shop-confirmed", action="store_true",
+                        help="自社ショップ分のStripe入金・手数料をfreee明細で確認済み（月次締めタスクが確認後に付ける）")
     args = parser.parse_args()
 
     if len(args.month) != 7 or args.month[4] != "-":
         raise SystemExit("対象月はYYYY-MM形式で指定してください")
-    result = evaluate(load_input(args.input, args.url), args.month)
+    shop = shop_check(args.month)
+    if shop is not None and args.shop_confirmed and shop["amount"] is not None:
+        shop.update({"ready": True, "status": "確定（Stripe入金を確認済み）"})
+    result = evaluate(load_input(args.input, args.url), args.month, shop)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

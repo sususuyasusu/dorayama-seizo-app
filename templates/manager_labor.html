@@ -50,7 +50,7 @@ async function load(){
     +'<div class="kpi"><span>今日の枠（いまの時点）</span><strong>'+yen(today.cap)+'</strong><small>'+hrs(today.capHours)+'ぶん</small></div>'
     +'<div class="kpi"><span>いまの店舗人件費（打刻）</span><strong>'+yen(today.storeLabor)+'</strong><small>店舗スタッフの合計</small></div>'
     +'<div class="kpi"><span>製造額（店舗用＋催事向け）</span><strong>'+yen(today.productionValue)+'</strong><small>'+today.productionPieces.toLocaleString('ja-JP')+'個</small></div>'
-    +'<div class="kpi"><span>店舗売上</span><strong>'+yen(today.storeSales)+'</strong><small>Airレジ＋テイクイーツ</small></div></div></section>':'';
+    +'<div class="kpi"><span>店舗売上</span><strong>'+yen(today.storeSales)+'</strong><small>Airレジ＋オンラインショップ</small></div></div></section>':'';
   const rows=d.daily.map(x=>{const cls=x.verdict==='収まり'?'good':x.verdict==='オーバー'?'bad':'wait';return '<tr class="'+(x.isToday?'today':'')+'"><td>'+esc(x.label)+(x.isToday?'・今日':'')+'</td><td>'+yen(x.productionValue)+'<small class="muted"> ('+yen(x.productionStore)+'＋'+yen(x.productionEvent)+')</small></td><td>'+yen(x.storeSales)+'</td><td><b>'+yen(x.cap)+'</b></td><td>'+hrs(x.capHours)+'</td><td>'+yen(x.storeLabor)+'</td><td class="'+(x.gap==null?'muted':x.gap>=0?'good':'bad')+'">'+signed(x.gap)+'</td><td><span class="verdict '+cls+'">'+esc(x.verdict)+'</span></td></tr>'}).join('');
   document.getElementById('main').innerHTML=
     '<section class="panel"><h2>'+esc(d.month.label)+'の店舗シフトに使える枠</h2><p class="lead">目標どおりに売れた月は、会社全体の人件費が売上の'+r.total+'%に収まる金額です</p><div class="kpis">'

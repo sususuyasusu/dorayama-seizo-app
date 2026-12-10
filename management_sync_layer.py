@@ -452,6 +452,14 @@ def parse_management_values(values_by_tab, today=None):
         for day_iso, item in daily.items():
             item["takeeatsSales"] = te_map.get(day_iso, 0)
             item["takeeatsKnown"] = True
+    # 自社オンラインショップのネット決済分も同じく添える（2026-11 切り替え。予実自動化が _shop_daily に書く）。
+    # 店舗売上＝Airレジ＋テイクイーツ＋ショップ。タブが無い（まだ書かれていない）間は今までどおり。
+    shop_rows = values_by_tab.get("_shop_daily") or []
+    if shop_rows:
+        shop_map = {str(r[0]).strip(): _number(r[1]) or 0 for r in shop_rows[1:] if r and len(r) > 1}
+        for day_iso, item in daily.items():
+            item["shopSales"] = shop_map.get(day_iso, 0)
+            item["shopKnown"] = True
     # クラウドがAirメイトの催事売上を取れなかった、という断り書きは、予実シート側（日報フォーム・Airメイト）に
     # その日の催事売上がある日は無関係なので出さない（催事の突合は日報フォームで別に行っている）。
     for item in daily.values():
@@ -897,7 +905,7 @@ _RAW_LOCK = None
 
 
 def _known_titles():
-    return list(TABS.values()) + [FLASH_TAB, CALENDAR_TAB, MANUAL_REPORT_TAB, "日報台帳", "_takeeats_daily", EVENT_INTERNAL_TAB]
+    return list(TABS.values()) + [FLASH_TAB, CALENDAR_TAB, MANUAL_REPORT_TAB, "日報台帳", "_takeeats_daily", "_shop_daily", EVENT_INTERNAL_TAB]
 
 
 def _pad_rows(rows):
@@ -1137,6 +1145,10 @@ def get_management_sync(force=False, today=None):
         values["_takeeats_daily"] = _tab_values("_takeeats_daily")
     except Exception:
         values["_takeeats_daily"] = []
+    try:  # 自社オンラインショップのネット決済分の日別（2026-11 切り替え）。タブが無い間は空
+        values["_shop_daily"] = _tab_values("_shop_daily")
+    except Exception:
+        values["_shop_daily"] = []
     try:  # LINE画像などで届いた日報の手入力補完タブ（無い・読めないときは空）
         values[MANUAL_REPORT_TAB] = _tab_values(MANUAL_REPORT_TAB)
     except Exception:

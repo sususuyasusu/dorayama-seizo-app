@@ -263,10 +263,12 @@ def build_brief(analysis, target=None):
     # クラウドがAirレジ・Airシフトから直接取った数字と突き合わせる。合わなければ確定と言わない。
     flash_store = row.get("flashStoreSales")
     if flash_store and store_sales:
-        # 速報の店舗売上＝Airレジ＋テイクイーツのネット決済分。テイクイーツ日別が分かる日はぴったり一致を求める
+        # 速報の店舗売上＝Airレジ＋テイクイーツ＋自社オンラインショップのネット決済分（2026-11 切り替えでショップを追加）。
+        # 日別が分かる日はぴったり一致を求める
         # （10/10は77,240円＋0円のところ91,312円と出た＝2重計上。こういう差を確定として出さない）
-        if row.get("takeeatsKnown"):
-            mismatch = abs(store_sales - (flash_store + (row.get("takeeatsSales") or 0))) > 1
+        if row.get("takeeatsKnown") or row.get("shopKnown"):
+            online = (row.get("takeeatsSales") or 0) + (row.get("shopSales") or 0)
+            mismatch = abs(store_sales - (flash_store + online)) > 1
         else:
             mismatch = store_sales < flash_store - 1 or store_sales > flash_store * 1.5 + 1000
         if mismatch:
