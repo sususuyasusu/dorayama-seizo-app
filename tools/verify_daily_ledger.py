@@ -229,9 +229,9 @@ def verify_management_analysis():
         assert august["profit"] is None
         flash = august["flash"]
         assert flash["status"] == "速報"
-        assert flash["fixedCost"] == 518494 and flash["fixedCostBasis"] == "確定"
+        assert flash["fixedCost"] == 518054 and flash["fixedCostBasis"] == "確定"
         assert flash["eventStaffing"] == 1702000  # ディースパーク8月度請求書（税抜）
-        assert flash["costEstimate"] == 2880104 + 518494 + 1702000
+        assert flash["costEstimate"] == 2880104 + 518054 + 1702000
         assert flash["opsProfit"] == 4432083 - flash["costEstimate"]
     close_status = data["closeStatus"]
     confirmed_labels = [row["key"] for row in cost_analysis["series"] if row["status"] == "確定"]

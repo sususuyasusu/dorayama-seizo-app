@@ -38,22 +38,22 @@ def main():
         assert fixed[month]["status"] == "確定" and fixed[month]["total"] and fixed[month]["total"] > 0, month
     # 8月固定費：締め(498,666円)後にfreeeへ記帳された3件（ソフトバンク16,218・ニチガス3,610・上下水道1,958）を反映。
     # 上下水道1,958円は締め時の月次調整と同じ請求のため、調整行は外して二重計上を避ける。
-    assert fixed["8月"]["total"] == 518494
+    assert fixed["8月"]["total"] == 518054  # 2026-12-14 本人決定: 家賃105,440→105,000＋振込手数料440円の分け直しを反映
     assert fixed["8月"]["status"] == "確定"
     assert fixed["8月"]["isLowerBound"] is False
     assert fixed["8月"]["missingCategories"] == []
-    assert fixed["8月"]["bookedTotal"] == 518494
+    assert fixed["8月"]["bookedTotal"] == 518054
     assert fixed["8月"]["accrualAdjustment"] == 0
     assert fixed["8月"]["employeeContribution"] == 35000
-    assert fixed["8月"]["netCompanyBurden"] == 483494
+    assert fixed["8月"]["netCompanyBurden"] == 483054
     assert fixed["8月"]["transactionCount"] == 13
-    assert fixed["8月"]["transactionTotal"] == 518494
+    assert fixed["8月"]["transactionTotal"] == 518054
     assert fixed["8月"]["transactionDifference"] == 0
     assert fixed["8月"]["transactionMatchesTotal"] is True
     august_categories = {
         row["category"]: row for row in fixed["8月"]["details"]
     }
-    assert august_categories["地代家賃"]["transactionTotal"] == 316420
+    assert august_categories["地代家賃"]["transactionTotal"] == 315980
     assert august_categories["賃借料"]["transactionTotal"] == 82830
     assert august_categories["水道光熱費"]["transactionTotal"] == 98293
     assert august_categories["通信費"]["transactionTotal"] == 20951
