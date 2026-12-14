@@ -643,7 +643,11 @@ def verify_html():
     index_html = (BASE / "templates" / "index.html").read_text(encoding="utf-8")
     assert 'id="nav-manager"' in index_html
     assert "location.href='/store-manager'" in index_html
-    assert '<span class="ic">📈</span>経常利益' in index_html
+    # 12/6 の見た目変更（在庫アプリ風・線アイコン）で絵文字📈は線のSVGに置き換わった。下タブ「経常利益」に線アイコンが付いていることを確認する。
+    nav_manager = re.search(r'<button id="nav-manager"[^>]*>(.*?)</button>', index_html, flags=re.S)
+    assert nav_manager, "nav-manager"
+    assert '<span class="ic"><svg' in nav_manager.group(1), "経常利益タブの線アイコン"
+    assert nav_manager.group(1).endswith("</span>経常利益"), "経常利益タブの表示名"
     scripts.extend(re.findall(r"<script>(.*?)</script>", index_html, flags=re.S))
     node = os.environ.get("DORAYAMA_NODE")
     if node:
