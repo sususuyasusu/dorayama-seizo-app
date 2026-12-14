@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""公開経営画面が最新のAirレジ月次CSVと一致するか確認する。"""
+"""公開経営画面が最新のAirレジ月次CSV（＋テイクイーツ・自社オンラインショップのネット決済分）と一致するか確認する。"""
 
 from __future__ import annotations
 
@@ -49,6 +49,38 @@ def source_summary(path: Path) -> tuple[date, int, int]:
     return latest, total, rows
 
 
+def takeeats_online_total(source_root: Path, completed_day: date) -> int:
+    """店舗売上に合算されるテイクイーツのネット決済分（Airレジ非計上）を当月・前日まで集計する。"""
+    project_root = source_root.parents[2]
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+    from src.takeeats_loader import load_takeeats_store_online_sales
+
+    frame = load_takeeats_store_online_sales(project_root / "data/input/takeeats")
+    if frame is None or frame.empty:
+        return 0
+    month_start = completed_day.replace(day=1).isoformat()
+    days = frame["date"].astype(str).str[:10]
+    mask = (days >= month_start) & (days <= completed_day.isoformat())
+    return int(round(float(frame.loc[mask, "net_sales"].sum())))
+
+
+def shop_online_total(source_root: Path, completed_day: date) -> int:
+    """店舗売上に合算される自社オンラインショップのお持ち帰り×オンライン決済分（Airレジ非計上・2026-12-08開店）を当月・前日まで集計する。"""
+    project_root = source_root.parents[2]
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+    from src.shop_loader import load_shop_store_online_sales
+
+    frame = load_shop_store_online_sales(project_root / "data/input/shop")
+    if frame is None or frame.empty:
+        return 0
+    month_start = completed_day.replace(day=1).isoformat()
+    days = frame["date"].astype(str).str[:10]
+    mask = (days >= month_start) & (days <= completed_day.isoformat())
+    return int(round(float(frame.loc[mask, "net_sales"].sum())))
+
+
 def fetch_public(url: str, timeout: int) -> dict:
     separator = "&" if "?" in url else "?"
     request = Request(
@@ -71,7 +103,10 @@ def main() -> int:
         return 1
 
     try:
-        source_latest, source_total, source_rows = source_summary(source_path)
+        source_latest, airregi_total, source_rows = source_summary(source_path)
+        takeeats_total = takeeats_online_total(args.source_root, completed_day)
+        shop_total = shop_online_total(args.source_root, completed_day)
+        source_total = airregi_total + takeeats_total + shop_total
         public = fetch_public(args.url, args.timeout)
     except Exception as error:
         print(f"NG: 最新化確認に失敗しました ({error})")
@@ -95,7 +130,7 @@ def main() -> int:
             problems.append("公開画面の店舗売上が未取得です")
         elif round(float(public_store_sales)) != source_total:
             problems.append(
-                f"店舗売上が不一致です（Airレジ {source_total:,}円 / 公開画面 {round(float(public_store_sales)):,}円）"
+                f"店舗売上が不一致です（Airレジ {airregi_total:,}円＋テイクイーツ {takeeats_total:,}円＋自社ショップ {shop_total:,}円 = {source_total:,}円 / 公開画面 {round(float(public_store_sales)):,}円）"
             )
 
     if problems:
@@ -106,7 +141,7 @@ def main() -> int:
     sales_text = f"{round(float(sales)):,}円" if sales is not None else "未取得"
     print(
         f"OK: 前日 {completed_day.isoformat()} まで反映、"
-        f"今月売上 {sales_text}、Airレジ {source_rows}行を照合済み"
+        f"今月売上 {sales_text}、Airレジ {source_rows}行＋テイクイーツ {takeeats_total:,}円＋自社ショップ {shop_total:,}円を照合済み"
     )
     return 0
 
