@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-25T06:42+09:00",
+  "generatedAt": "2026-12-14T09:14+09:00",
   "method": "月末時点の日次台帳の把握費用＋固定費（確定）＋催事販売員費（他の確定月の率で仮置き）",
   "months": [
     {
@@ -86,13 +86,13 @@
       "comparable": true,
       "opsSales": 9700924,
       "accountingSales": 3627802,
-      "costEstimate": 10450419,
+      "costEstimate": 10449979,
       "confirmedCost": 7483755,
-      "costDiff": 2966664,
+      "costDiff": 2966224,
       "costDiffPct": 39.6,
-      "opsProfit": -749495,
+      "opsProfit": -749055,
       "confirmedProfit": -3855953,
-      "profitDiff": 3106458
+      "profitDiff": 3106898
     },
     {
       "month": "9月",
@@ -124,7 +124,7 @@
     "costAvgAbsPct": 18.8,
     "costMaxAbsPct": 39.6,
     "profitDiffMin": -4102169,
-    "profitDiffMax": 3106458,
+    "profitDiffMax": 3106898,
     "note": "コスト見込は確定コストと近い一方、損益は催事売上の会計上の計上時期でずれます。催事の運営データが会計上の売上の半分に満たない月（2〜3月）は比較から除いています。"
   }
 }

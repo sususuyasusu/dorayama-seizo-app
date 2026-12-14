@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-17T06:36+09:00",
+  "generatedAt": "2026-12-14T09:03+09:00",
   "source": "freee会計のどら山・会社共通取引明細＋確定済み月次調整（読み取り専用）",
   "privacy": "取引ID・口座番号・認証情報は保存しない",
   "months": [
@@ -28,7 +28,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -50,7 +50,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -61,7 +61,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -72,7 +72,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -90,11 +90,11 @@
           "date": "2026-02-24",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260116_8740569",
           "amount": 214358,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -105,7 +105,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -156,8 +156,8 @@
     },
     {
       "month": "2026-03",
-      "count": 14,
-      "total": 1128738,
+      "count": 18,
+      "total": 990354,
       "transactions": [
         {
           "date": "2026-03-04",
@@ -167,7 +167,18 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-03-05",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "[BtoB]バーチャルオフィスレゾナンス ／バーチャルオフィス（レゾナンス青山店）の契約更新の支払い。2026-02-25の更新案内（請求書つき）と3/5の決済",
+          "amount": 60416,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -200,7 +211,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -211,7 +222,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -222,7 +233,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -240,22 +251,55 @@
           "date": "2026-03-23",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260216_8784071",
           "amount": 138605,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-03-25",
+          "category": "保険料",
+          "vendor": "取引先未設定",
+          "description": "社宅 八重洲902 住宅総合保険",
+          "amount": 20000,
+          "payment": "PayPay銀行（法人）",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-03-25",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "振込 カ)ニホンザイタクカンリサ−ビス",
-          "amount": 550800,
+          "description": "社宅 八重洲902 敷金1か月分（償却・退去時に返還なし）",
+          "amount": 96000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-03-25",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "社宅 八重洲902 礼金1か月分",
+          "amount": 96000,
+          "payment": "PayPay銀行（法人）",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-03-25",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "社宅 八重洲902 家賃・共益費（4/21〜4/30日割35,000＋5月分105,000）",
+          "amount": 140000,
+          "payment": "PayPay銀行（法人）",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -266,7 +310,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -328,7 +372,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -372,7 +416,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -383,7 +427,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -394,18 +438,18 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-04-23",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260316_8824917",
           "amount": 143273,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -438,7 +482,7 @@
           "amount": 153440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -490,7 +534,7 @@
     {
       "month": "2026-05",
       "count": 17,
-      "total": 700379,
+      "total": 699939,
       "transactions": [
         {
           "date": "2026-05-07",
@@ -500,7 +544,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -544,7 +588,7 @@
           "amount": 5000,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -555,7 +599,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -566,7 +610,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -577,7 +621,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -595,22 +639,22 @@
           "date": "2026-05-25",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260416_8866447",
           "amount": 156714,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-05-26",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -621,7 +665,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -684,7 +728,7 @@
     {
       "month": "2026-06",
       "count": 15,
-      "total": 609408,
+      "total": 608968,
       "transactions": [
         {
           "date": "2026-06-04",
@@ -694,7 +738,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -738,7 +782,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -749,7 +793,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -760,7 +804,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -789,22 +833,22 @@
           "date": "2026-06-23",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260518_8904875",
           "amount": 160839,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-06-26",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -815,7 +859,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -856,7 +900,7 @@
     {
       "month": "2026-07",
       "count": 14,
-      "total": 560227,
+      "total": 559787,
       "transactions": [
         {
           "date": "2026-07-06",
@@ -866,7 +910,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -899,7 +943,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -910,7 +954,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -921,7 +965,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -965,29 +1009,29 @@
           "amount": 10000,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-07-23",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260616_8948182",
           "amount": 112905,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-07-27",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -998,7 +1042,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1017,7 +1061,7 @@
     {
       "month": "2026-08",
       "count": 13,
-      "total": 518494,
+      "total": 518054,
       "transactions": [
         {
           "date": "2026-08-04",
@@ -1027,7 +1071,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1060,7 +1104,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1071,7 +1115,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1082,7 +1126,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1122,22 +1166,22 @@
           "date": "2026-08-24",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260716_8986562",
           "amount": 62150,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-08-26",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1148,7 +1192,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1167,7 +1211,7 @@
     {
       "month": "2026-09",
       "count": 12,
-      "total": 611458,
+      "total": 611018,
       "transactions": [
         {
           "date": "2026-09-04",
@@ -1177,7 +1221,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1210,7 +1254,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1221,7 +1265,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1232,7 +1276,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1250,22 +1294,22 @@
           "date": "2026-09-24",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260817_9028620",
           "amount": 135159,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-09-28",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1276,7 +1320,7 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1305,8 +1349,8 @@
     },
     {
       "month": "2026-10",
-      "count": 14,
-      "total": 655170,
+      "count": 16,
+      "total": 661220,
       "transactions": [
         {
           "date": "2026-10-05",
@@ -1316,7 +1360,7 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1342,6 +1386,28 @@
           "source": "freee取引明細"
         },
         {
+          "date": "2026-10-13",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "花風舎｜小道具レンタル料（レシート 2026-10-13・登録番号T2011001004945）",
+          "amount": 2640,
+          "payment": "セゾンカード",
+          "department": "210 どら山 本店",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-10-13",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "キチネット｜小道具レンタル料（レシート 2026-10-13・登録番号T2011001004945）",
+          "amount": 3850,
+          "payment": "現金",
+          "department": "210 どら山 本店",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
           "date": "2026-10-15",
           "category": "地代家賃",
           "vendor": "取引先未設定",
@@ -1349,7 +1415,7 @@
           "amount": 15950,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1360,7 +1426,7 @@
           "amount": 22550,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1371,7 +1437,7 @@
           "amount": 29040,
           "payment": "セゾンカード",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1389,7 +1455,7 @@
           "date": "2026-10-20",
           "category": "水道光熱費",
           "vendor": "取引先未設定",
-          "description": "上下水道料金（過去2件と同形） / 上下水道料金 09月~10月[FY10自動]",
+          "description": "上下水道料金（過去2件と同形） / 上下水道料金 09月~10月",
           "amount": 4386,
           "payment": "セゾンカード",
           "department": "210 どら山 本店",
@@ -1400,22 +1466,22 @@
           "date": "2026-10-23",
           "category": "賃借料",
           "vendor": "取引先未設定",
-          "description": "SMBC(キヤノン",
+          "description": "キヤノン複合機 iR-ADV C3926F のカウンター保守料金（印刷枚数×単価・三井住友カード経由の口座振替）請求書 CMJ_20260916_9069256",
           "amount": 178634,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-10-26",
           "category": "地代家賃",
           "vendor": "取引先未設定",
-          "description": "MHF)ヤチンシユウノウ",
-          "amount": 105440,
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
           "payment": "PayPay銀行（法人）",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1426,14 +1492,14 @@
           "amount": 143440,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-10-27",
           "category": "水道光熱費",
           "vendor": "取引先未設定",
-          "description": "ニチガス（過去9件と同形） / ニチガスグループ利用料金[FY10自動]",
+          "description": "ニチガス（過去9件と同形） / ニチガスグループ利用料金",
           "amount": 3407,
           "payment": "セゾンカード",
           "department": "900 会社共通",
@@ -1448,14 +1514,14 @@
           "amount": 430,
           "payment": "現金",
           "department": "900 会社共通",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
           "date": "2026-10-29",
           "category": "通信費",
           "vendor": "取引先未設定",
-          "description": "さくらインターネット（業者ルール） / さくらインターネット[FY10自動]",
+          "description": "さくらインターネット（業者ルール） / さくらインターネット",
           "amount": 6600,
           "payment": "セゾンカード",
           "department": "900 会社共通",
@@ -1466,8 +1532,8 @@
     },
     {
       "month": "2026-11",
-      "count": 2,
-      "total": 112109,
+      "count": 14,
+      "total": 654420,
       "transactions": [
         {
           "date": "2026-11-04",
@@ -1477,7 +1543,29 @@
           "amount": 20680,
           "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
-          "evidence": "証憑未確認",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-04",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "CIPOLLA（チポーラ）／株式会社シン・カンパニー｜リース代（レシート 2026-11-04・登録番号T9010401056672）",
+          "amount": 35860,
+          "payment": "セゾンカード",
+          "department": "210 どら山 本店",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-06",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "CIPOLLA（チポーラ）／株式会社シン・カンパニー｜リース代（レシート 2026-11-06・登録番号T9010401056672）",
+          "amount": 4455,
+          "payment": "セゾンカード",
+          "department": "210 どら山 本店",
+          "evidence": "証憑あり",
           "source": "freee取引明細"
         },
         {
@@ -1487,6 +1575,134 @@
           "description": "カ)ハルエネ提供サ-ビス利用料",
           "amount": 91429,
           "payment": "セゾンカード",
+          "department": "210 どら山 本店",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-09",
+          "category": "通信費",
+          "vendor": "取引先未設定",
+          "description": "ソフトバンク〔B〕",
+          "amount": 4733,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-15",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "収納ピット",
+          "amount": 16390,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-15",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "収納ピット",
+          "amount": 22990,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-15",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "収納ピット",
+          "amount": 29040,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑あり",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-17",
+          "category": "水道光熱費",
+          "vendor": "取引先未設定",
+          "description": "東京電力 電気料金等 08年11月分",
+          "amount": 5832,
+          "payment": "セゾンカード",
+          "department": "210 どら山 本店",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-24",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "SMBC(キヤノン",
+          "amount": 168583,
+          "payment": "PayPay銀行（法人）",
+          "department": "210 どら山 本店",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-26",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "社宅 八重洲902 家賃96,000＋共益費9,000（MHF家賃収納）",
+          "amount": 105000,
+          "payment": "PayPay銀行（法人）",
+          "department": "900 会社共通",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-26",
+          "category": "地代家賃",
+          "vendor": "取引先未設定",
+          "description": "DF.キヤピタルハウス",
+          "amount": 143440,
+          "payment": "PayPay銀行（法人）",
+          "department": "210 どら山 本店",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-27",
+          "category": "水道光熱費",
+          "vendor": "取引先未設定",
+          "description": "ニチガスグループ利用料金",
+          "amount": 4008,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        },
+        {
+          "date": "2026-11-27",
+          "category": "通信費",
+          "vendor": "取引先未設定",
+          "description": "さくらインターネット",
+          "amount": 1980,
+          "payment": "セゾンカード",
+          "department": "900 会社共通",
+          "evidence": "証憑未確認",
+          "source": "freee取引明細"
+        }
+      ]
+    },
+    {
+      "month": "2026-12",
+      "count": 1,
+      "total": 20680,
+      "transactions": [
+        {
+          "date": "2026-12-04",
+          "category": "賃借料",
+          "vendor": "取引先未設定",
+          "description": "セゾン)リ−ス",
+          "amount": 20680,
+          "payment": "PayPay銀行（法人）",
           "department": "210 どら山 本店",
           "evidence": "証憑未確認",
           "source": "freee取引明細"
